@@ -1,31 +1,41 @@
+import type { Metadata } from 'next';
 import React from 'react';
 import Navbar from '../Components/Navbar';
 import ProductsSection from '../Components/products';
 import Footer from '../Components/Footer';
+import { absoluteUrl } from '../lib/siteConfig';
 
-export const metadata = {
-    title: 'Textile Collection & Fabrics | Magray Textiles',
+export const metadata: Metadata = {
+    title: 'Fabric Archive (18 Textiles) | Magray Textiles',
     description:
-        'Explore our complete collection of authentic fabrics: Cotton, Linen, Silk, Wool, Polyester, Rayon / Viscose, Velvet, Chiffon, Makhmal, Georgette, Satin, Lace, and Muslin.',
+        'Explore our complete archive of 18 curated fabrics — Cotton, Linen, Silk, Wool, Check, Organza, Crepe, Denim, Khadi, Velvet, Makhmal, and more. Quotation upon request.',
+    alternates: { canonical: absoluteUrl('/products') },
+    openGraph: {
+        title: 'Fabric Archive (18 Textiles) | Magray Textiles',
+        description:
+            'Explore 18 curated natural, sheer, tailored, and festive textiles from Srinagar, Kashmir. Quotation upon request.',
+        url: absoluteUrl('/products'),
+    },
 };
 
 export default function ProductsPage() {
     return (
-        <main className="min-h-screen bg-slate-50 text-slate-900 dark:bg-[#030C16] dark:text-white flex flex-col justify-between transition-colors duration-300">
+        <main className="min-h-screen bg-[#FAF7F2] text-[#1C1917] dark:bg-[#110E0D] dark:text-[#F5EFE6] flex flex-col justify-between transition-colors duration-300">
             <div>
                 <Navbar />
-                <div className="bg-gradient-to-b from-amber-50/70 via-slate-100 to-slate-50 text-slate-900 border-b border-slate-200 dark:from-[#030C16] dark:via-[#050F1E] dark:to-[#07060D] dark:text-white dark:border-white/10 mt-0 pt-28 sm:pt-32 pb-12 sm:pb-14 px-4 sm:px-6 lg:px-10 text-center transition-colors duration-300">
-                    <span className="text-amber-700 dark:text-amber-400 text-[10px] sm:text-xs font-bold uppercase tracking-[0.2em]">
+                <div className="bg-[#F2ECE1] dark:bg-[#181312] border-b border-[#E6DDD0] dark:border-[#D4AF72]/15 pt-28 sm:pt-32 pb-12 sm:pb-16 px-4 sm:px-6 lg:px-10 text-center transition-colors duration-300">
+                    <p className="text-[11px] font-bold uppercase tracking-[0.26em] text-[#A67C37] dark:text-[#D4AF72]">
                         Suits • Thaan • All Over
-                    </span>
-                    <h1 className="text-2xl sm:text-4xl lg:text-5xl font-black tracking-tight mt-1 text-[#071B35] dark:text-white">
-                        Fabric Collection
+                    </p>
+                    <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-medium tracking-tight mt-2 text-[#1C1917] dark:text-[#F5EFE6]">
+                        The Fabric Archive
                     </h1>
-                    <p className="text-slate-600 dark:text-slate-300 text-xs sm:text-sm mt-2 max-w-xl mx-auto leading-relaxed">
-                        Discover all 13 signature fabrics from everyday breathable cottons to royal festive silks and Kashmiri makhmal.
+                    <div className="w-16 h-px bg-[#A67C37] mx-auto mt-4 mb-4" />
+                    <p className="text-[#5C534A] dark:text-[#BFB4A6] text-xs sm:text-sm max-w-xl mx-auto leading-relaxed">
+                        18 curated textiles — from breathable Cotton, Linen, and Khadi to classic Checks, Denim, Organza, Crepe, bridal Silk, and Kashmiri Makhmal. No prices displayed; request a personal quotation on any fabric.
                     </p>
                 </div>
-                <ProductsSection />
+                <ProductsSection compactHeading />
             </div>
             <Footer />
         </main>

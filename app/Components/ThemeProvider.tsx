@@ -13,7 +13,7 @@ interface ThemeContextValue {
 }
 
 const ThemeContext = createContext<ThemeContextValue>({
-    theme: 'dark',
+    theme: 'light',
     toggleTheme: () => {},
     setTheme: () => {},
     mounted: false,
@@ -39,7 +39,7 @@ function subscribeTheme(onStoreChange: () => void) {
 
     const handleStorage = (event: StorageEvent) => {
         if (event.key === STORAGE_KEY) {
-            const next: Theme = event.newValue === 'light' ? 'light' : 'dark';
+            const next: Theme = event.newValue === 'dark' ? 'dark' : 'light';
             applyThemeToDocument(next);
             onStoreChange();
         }
@@ -57,7 +57,7 @@ function getThemeSnapshot(): Theme {
 }
 
 function getServerThemeSnapshot(): Theme {
-    return 'dark';
+    return 'light';
 }
 
 function subscribeMounted() {
@@ -115,8 +115,8 @@ export function ThemeToggle({
     const label = isDark ? 'Switch to light mode' : 'Switch to dark mode';
 
     const surfaceStyles = onDarkSurface
-        ? 'bg-white/15 hover:bg-white/25 border-white/25 text-amber-300'
-        : 'bg-slate-900/5 hover:bg-slate-900/10 border-slate-900/15 text-slate-800 dark:bg-white/10 dark:hover:bg-white/20 dark:border-white/20 dark:text-amber-300';
+        ? 'bg-white/10 hover:bg-white/20 border-white/25 text-[#F5EFE6]'
+        : 'bg-[#F2ECE1]/80 hover:bg-[#EAE1D1] border-[#D9CBB6] text-[#1C1917] dark:bg-white/10 dark:hover:bg-white/20 dark:border-[#D4AF72]/30 dark:text-[#D4AF72]';
 
     return (
         <button

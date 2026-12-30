@@ -1,112 +1,128 @@
+import type { Metadata } from 'next';
 import React from 'react';
 import Navbar from '../Components/Navbar';
 import Footer from '../Components/Footer';
 import ContactForm from '../Components/ContactForm';
 import { Mail, Phone, MapPin, MessageCircle } from 'lucide-react';
+import { BUSINESS_CONTACT } from '../lib/catalog';
+import { absoluteUrl } from '../lib/siteConfig';
 
-export const metadata = {
-    title: 'Contact Us | Magray Textiles',
-    description: 'Get in touch with Magray Textiles for custom orders, wholesale inquiries, or showroom visits.',
+export const metadata: Metadata = {
+    title: 'Contact & Quotations | Magray Textiles',
+    description:
+        'Request a quote or bulk thaan enquiry from Magray Textiles. Showrooms in Srinagar and Lolab, Kupwara, Jammu & Kashmir.',
+    alternates: { canonical: absoluteUrl('/contact') },
+    openGraph: {
+        title: 'Contact & Quotations | Magray Textiles',
+        description:
+            'Request single-suit, thaan running roll, or bulk quotations directly from Magray Textiles.',
+        url: absoluteUrl('/contact'),
+    },
 };
 
 export default function ContactPage() {
     return (
-        <main className="min-h-screen bg-slate-50 text-slate-900 dark:bg-[#07060D] dark:text-white flex flex-col justify-between transition-colors duration-300">
+        <main className="min-h-screen bg-[#FAF7F2] text-[#1C1917] dark:bg-[#110E0D] dark:text-[#F5EFE6] flex flex-col justify-between transition-colors duration-300">
             <div>
                 <Navbar />
 
-                {/* HEADER */}
-                <div className="bg-gradient-to-b from-amber-50/70 via-slate-100 to-slate-50 text-slate-900 border-b border-slate-200 dark:from-[#071B35] dark:via-[#091426] dark:to-[#07060D] dark:text-white dark:border-white/10 mt-0 pt-28 sm:pt-32 pb-12 sm:pb-16 px-4 sm:px-6 lg:px-10 text-center transition-colors duration-300">
-                    <span className="text-amber-700 dark:text-amber-400 text-[10px] sm:text-xs font-bold uppercase tracking-[0.2em]">
-                        Suits • Thaan • All Over
-                    </span>
-                    <h1 className="text-2xl sm:text-4xl lg:text-5xl font-black tracking-tight mt-1 mb-2 sm:mb-3 text-[#071B35] dark:text-white">
+                <div className="bg-[#F2ECE1] dark:bg-[#181312] border-b border-[#E6DDD0] dark:border-[#D4AF72]/15 pt-28 sm:pt-32 pb-12 sm:pb-16 px-4 sm:px-6 lg:px-10 text-center transition-colors duration-300">
+                    <p className="text-[11px] font-bold uppercase tracking-[0.26em] text-[#A67C37] dark:text-[#D4AF72]">
+                        Private Quotations &amp; Trade Desk
+                    </p>
+                    <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-medium tracking-tight mt-2 text-[#1C1917] dark:text-[#F5EFE6]">
                         Contact Magray Textiles
                     </h1>
-                    <p className="text-slate-600 dark:text-slate-300 text-xs sm:text-sm max-w-xl mx-auto leading-relaxed">
-                        We welcome inquiries from fashion houses, retailers, designers, and private collectors.
+                    <div className="w-16 h-px bg-[#A67C37] mx-auto mt-4 mb-4" />
+                    <p className="text-[#5C534A] dark:text-[#BFB4A6] text-xs sm:text-sm max-w-xl mx-auto leading-relaxed">
+                        We welcome enquiries from fashion houses, boutiques, retailers, tailors, and private clients seeking quality fabrics and custom cut lengths.
                     </p>
                 </div>
 
-                {/* FORM & DETAILS */}
-                <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-10 py-10 sm:py-16">
-                    <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 lg:gap-10">
-                        {/* INFO CARDS */}
-                        <div className="space-y-4 sm:space-y-6">
-                            {/* WHATSAPP CARD */}
-                            <div className="bg-[#25D366]/10 p-5 sm:p-6 rounded-2xl border border-[#25D366]/30 shadow-sm flex items-start gap-3.5 sm:gap-4 transition-colors duration-300">
-                                <div className="w-10 h-10 rounded-xl bg-[#25D366] text-white flex items-center justify-center shrink-0 shadow-md">
-                                    <MessageCircle size={22} className="fill-white" />
-                                </div>
-                                <div className="flex-1">
-                                    <h3 className="font-bold text-[#071B35] dark:text-emerald-300 text-sm">WhatsApp Chat</h3>
-                                    <p className="text-xs text-slate-600 dark:text-slate-300 mt-1">Instant messaging & live photo previews</p>
-                                    <a
-                                        href="https://wa.me/917889330874?text=Hello%20Magray%20Textiles,%20I%20am%20interested%20in%20your%20fabrics."
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        className="inline-flex items-center gap-1.5 mt-2.5 px-3 py-1.5 rounded-lg bg-[#25D366] text-slate-950 font-bold text-xs uppercase tracking-wider hover:bg-[#20BD5A] transition-colors"
-                                    >
-                                        <span>Chat on WhatsApp</span>
-                                    </a>
-                                </div>
+                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-12 sm:py-16">
+                    <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
+                        {/* SHOWROOM & CONTACT INFO */}
+                        <div className="lg:col-span-4 space-y-5">
+                            <div className="bg-[#5A1424] text-[#FAF7F2] p-6 space-y-3">
+                                <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-[#E6C992]">
+                                    Direct Messaging
+                                </p>
+                                <h2 className="font-serif text-2xl font-medium">WhatsApp Concierge</h2>
+                                <p className="text-xs text-[#EDE2D4]/85 leading-relaxed">
+                                    Speak directly with our Srinagar team for shade previews, GSM guidance, and instant availability checks.
+                                </p>
+                                <a
+                                    href={`https://wa.me/${BUSINESS_CONTACT.phoneRaw}?text=${encodeURIComponent(
+                                        'Hello Magray Textiles, I would like to request a fabric quotation.'
+                                    )}`}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="inline-flex items-center gap-2 mt-1 px-4 py-2.5 bg-[#D4AF72] hover:bg-[#E2C28E] text-[#110E0D] text-[11px] font-bold uppercase tracking-[0.16em] transition-colors"
+                                >
+                                    <MessageCircle size={14} />
+                                    <span>Open WhatsApp</span>
+                                </a>
                             </div>
 
-                            <div className="bg-white dark:bg-[#11101C] p-6 rounded-2xl border border-slate-200 dark:border-white/10 shadow-sm flex items-start gap-4 transition-colors duration-300">
-                                <div className="w-10 h-10 rounded-xl bg-blue-50 text-[#155EEF] dark:bg-blue-500/15 dark:text-[#38BDF8] flex items-center justify-center shrink-0">
-                                    <Phone size={20} />
-                                </div>
-                                <div>
-                                    <h3 className="font-bold text-[#071B35] dark:text-white text-sm">Call Us Directly</h3>
-                                    <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">Mon - Sat from 9am to 7pm IST</p>
-                                    <a
-                                        href="tel:+917889330874"
-                                        className="text-sm font-semibold text-[#155EEF] dark:text-[#38BDF8] mt-2 block"
-                                    >
-                                        +91 7889330874
-                                    </a>
-                                </div>
-                            </div>
-
-                            <div className="bg-white dark:bg-[#11101C] p-6 rounded-2xl border border-slate-200 dark:border-white/10 shadow-sm flex items-start gap-4 transition-colors duration-300">
-                                <div className="w-10 h-10 rounded-xl bg-blue-50 text-[#155EEF] dark:bg-blue-500/15 dark:text-[#38BDF8] flex items-center justify-center shrink-0">
-                                    <Mail size={20} />
-                                </div>
-                                <div>
-                                    <h3 className="font-bold text-[#071B35] dark:text-white text-sm">Email Inquiries</h3>
-                                    <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">We typically reply within 24 hours</p>
-                                    <a
-                                        href="mailto:irshadsuhaib858@gmail.com"
-                                        className="text-sm font-semibold text-[#155EEF] dark:text-[#38BDF8] mt-2 block break-all"
-                                    >
-                                        irshadsuhaib858@gmail.com
-                                    </a>
-                                </div>
-                            </div>
-
-                            <div className="bg-white dark:bg-[#11101C] p-6 rounded-2xl border border-slate-200 dark:border-white/10 shadow-sm flex items-start gap-4 transition-colors duration-300">
-                                <div className="w-10 h-10 rounded-xl bg-blue-50 text-[#155EEF] dark:bg-blue-500/15 dark:text-[#38BDF8] flex items-center justify-center shrink-0">
-                                    <MapPin size={20} />
-                                </div>
-                                <div className="space-y-3">
+                            <div className="bg-white dark:bg-[#181312] p-6 border border-[#E6DDD0] dark:border-[#D4AF72]/20 space-y-5">
+                                <div className="flex items-start gap-3">
+                                    <Phone size={16} className="text-[#A67C37] dark:text-[#D4AF72] shrink-0 mt-0.5" />
                                     <div>
-                                        <h3 className="font-bold text-[#071B35] dark:text-white text-sm">Main Showroom & Weaving Center</h3>
-                                        <p className="text-xs text-slate-600 dark:text-slate-300 mt-1 leading-relaxed">
-                                            11, Barbar Shah, Satu Payeen, Srinagar, Jammu and Kashmir 190001
+                                        <h3 className="text-xs font-bold uppercase tracking-[0.14em] text-[#1C1917] dark:text-[#F5EFE6]">
+                                            Telephone
+                                        </h3>
+                                        <p className="text-[11px] text-[#5C534A] dark:text-[#BFB4A6] mt-0.5">
+                                            {BUSINESS_CONTACT.hours}
                                         </p>
+                                        <a
+                                            href={`tel:+${BUSINESS_CONTACT.phoneRaw}`}
+                                            className="text-sm font-semibold text-[#5A1424] dark:text-[#D4AF72] mt-1 block hover:underline"
+                                        >
+                                            {BUSINESS_CONTACT.phoneDisplay}
+                                        </a>
                                     </div>
-                                    <div className="pt-2 border-t border-slate-100 dark:border-white/10">
-                                        <h3 className="font-bold text-[#071B35] dark:text-white text-sm">Secondary Branch</h3>
-                                        <p className="text-xs text-slate-600 dark:text-slate-300 mt-1 leading-relaxed">
-                                            Molvi Chowk Doorch Wani, Lolab, Kupwara, Jammu and Kashmir 193223
-                                        </p>
+                                </div>
+
+                                <div className="flex items-start gap-3 pt-4 border-t border-[#E6DDD0] dark:border-[#D4AF72]/15">
+                                    <Mail size={16} className="text-[#A67C37] dark:text-[#D4AF72] shrink-0 mt-0.5" />
+                                    <div>
+                                        <h3 className="text-xs font-bold uppercase tracking-[0.14em] text-[#1C1917] dark:text-[#F5EFE6]">
+                                            Email
+                                        </h3>
+                                        <a
+                                            href={`mailto:${BUSINESS_CONTACT.email}`}
+                                            className="text-sm font-semibold text-[#5A1424] dark:text-[#D4AF72] mt-1 block break-all hover:underline"
+                                        >
+                                            {BUSINESS_CONTACT.email}
+                                        </a>
+                                    </div>
+                                </div>
+
+                                <div className="flex items-start gap-3 pt-4 border-t border-[#E6DDD0] dark:border-[#D4AF72]/15">
+                                    <MapPin size={16} className="text-[#A67C37] dark:text-[#D4AF72] shrink-0 mt-0.5" />
+                                    <div className="space-y-3 text-xs leading-relaxed">
+                                        <div>
+                                            <h3 className="font-bold uppercase tracking-[0.14em] text-[#1C1917] dark:text-[#F5EFE6]">
+                                                Main Showroom — Srinagar
+                                            </h3>
+                                            <p className="text-[#5C534A] dark:text-[#BFB4A6] mt-0.5">
+                                                {BUSINESS_CONTACT.mainAddress}
+                                            </p>
+                                        </div>
+                                        <div>
+                                            <h3 className="font-bold uppercase tracking-[0.14em] text-[#1C1917] dark:text-[#F5EFE6]">
+                                                Secondary Branch — Lolab
+                                            </h3>
+                                            <p className="text-[#5C534A] dark:text-[#BFB4A6] mt-0.5">
+                                                {BUSINESS_CONTACT.secondaryAddress}
+                                            </p>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
                         </div>
 
-                        {/* INTERACTIVE CLIENT FORM */}
-                        <div className="lg:col-span-2">
+                        <div className="lg:col-span-8">
                             <ContactForm />
                         </div>
                     </div>

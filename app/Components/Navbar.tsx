@@ -8,15 +8,16 @@ import {
     X,
     ChevronDown,
     ArrowUpRight,
-    Sparkles,
     Phone,
     Mail,
     Layers,
     ShieldCheck,
     Package,
+    Sparkles,
     MessageCircle,
 } from 'lucide-react';
 import { ThemeToggle } from './ThemeProvider';
+import { BUSINESS_CONTACT } from '../lib/catalog';
 
 interface NavItem {
     name: string;
@@ -26,42 +27,36 @@ interface NavItem {
 
 const navLinks: NavItem[] = [
     { name: 'Home', href: '/' },
-    { name: 'Products', href: '/products', dropdown: true },
+    { name: 'Collection', href: '/products', dropdown: true },
     { name: 'Practical Lab', href: '/practical-lab' },
     { name: 'About', href: '/about' },
     { name: 'Contact', href: '/contact' },
 ];
 
-const featuredProducts = [
+const featuredCollections = [
     {
-        name: 'Cotton & Muslin',
-        desc: '100% pure organic fibers, cloud-soft and naturally breathable',
+        name: 'Natural Heritage',
+        desc: 'Cotton, Linen, Wool, Muslin & handspun Khadi',
         icon: Package,
-        href: '/products#cotton',
+        href: '/products?category=Natural',
     },
     {
-        name: 'Silk & Satin',
-        desc: 'Lustrous mulberry sheen, mirror gloss and festive liquid fall',
+        name: 'Bridal & Festive Luxury',
+        desc: 'Silk, Velvet, Makhmal, Satin & Lace filigree',
         icon: Layers,
-        href: '/products#silk',
+        href: '/products?category=Luxury',
     },
     {
-        name: 'Wool & Velvet',
-        desc: 'Fine winter warmth, tailored structure and rich plush pile',
+        name: 'Sheer & Draping',
+        desc: 'Chiffon, Georgette & luminous Organza sheers',
+        icon: Sparkles,
+        href: '/products?category=Sheer',
+    },
+    {
+        name: 'Everyday & Tailored',
+        desc: 'Check plaid, Crepe, Indigo Denim & Rayon',
         icon: ShieldCheck,
-        href: '/products#wool',
-    },
-    {
-        name: 'Makhmal & Lace',
-        desc: 'Heritage Kashmiri embroidery velvet and ornate cutwork filigree',
-        icon: Sparkles,
-        href: '/products#makhmal',
-    },
-    {
-        name: 'Chiffon & Georgette',
-        desc: 'Ultra-light sheer float, textured crêpe drape for dupattas & suits',
-        icon: Sparkles,
-        href: '/products#chiffon',
+        href: '/products?category=Everyday',
     },
 ];
 
@@ -93,14 +88,13 @@ export default function Navbar({ overDarkHero = false }: { overDarkHero?: boolea
     }, []);
 
     const isSolid = isScrolled || mobileMenuOpen;
-    // When transparent over a dark photographic hero (e.g. /about), keep top text white in light mode too
     const useLightTextOnTop = overDarkHero && !isSolid;
 
     return (
         <header
             className={`fixed top-0 left-0 right-0 z-50 w-full transition-all duration-300 pointer-events-auto ${
                 isSolid
-                    ? 'bg-white border-b border-slate-900/15 shadow-[0_8px_30px_rgba(15,23,42,0.12)] dark:bg-black dark:border-b dark:border-white dark:shadow-[0_10px_30px_rgba(0,0,0,0.8)]'
+                    ? 'bg-[#FAF7F2]/98 border-b border-[#D9CBB6] shadow-[0_8px_28px_rgba(28,25,23,0.08)] dark:bg-[#0D0A0A] dark:border-b dark:border-[#D4AF72]/35 dark:shadow-[0_10px_30px_rgba(0,0,0,0.8)]'
                     : 'bg-transparent border-b border-transparent shadow-none'
             }`}
         >
@@ -108,102 +102,55 @@ export default function Navbar({ overDarkHero = false }: { overDarkHero?: boolea
             <div
                 className={`transition-colors duration-300 ${
                     isSolid
-                        ? 'bg-white border-b border-slate-200/80 text-slate-800 dark:bg-black dark:border-b dark:border-white/10 dark:text-white'
+                        ? 'bg-[#F2ECE1] border-b border-[#E6DDD0] text-[#5C534A] dark:bg-[#080606] dark:border-b dark:border-white/10 dark:text-[#BFB4A6]'
                         : useLightTextOnTop
-                        ? 'bg-transparent border-b border-transparent text-white'
-                        : 'bg-transparent border-b border-transparent text-slate-800 dark:text-white'
+                        ? 'bg-transparent text-[#F5EFE6]/90'
+                        : 'bg-transparent text-[#5C534A] dark:text-[#BFB4A6]'
                 }`}
             >
-                <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-10 h-8 sm:h-9 flex items-center justify-between text-xs">
-                    <div
-                        className={`flex items-center gap-1.5 sm:gap-2 tracking-wide font-medium ${
-                            useLightTextOnTop
-                                ? 'drop-shadow-[0_1px_2px_rgba(0,0,0,0.8)]'
-                                : 'dark:drop-shadow-[0_1px_2px_rgba(0,0,0,0.8)]'
-                        }`}
-                    >
-                        <span
-                            className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] sm:text-[11px] font-semibold border ${
-                                useLightTextOnTop
-                                    ? 'bg-amber-400/20 text-amber-300 border-amber-400/30'
-                                    : 'bg-amber-500/15 text-amber-700 border-amber-500/30 dark:bg-amber-400/20 dark:text-amber-300 dark:border-amber-400/30'
-                            }`}
-                        >
-                            <Sparkles
-                                size={10}
-                                className={`shrink-0 ${
-                                    useLightTextOnTop
-                                        ? 'text-amber-300'
-                                        : 'text-amber-600 dark:text-amber-300'
-                                }`}
-                            />
-                            Magray Originals
-                        </span>
-                        <span
-                            className={`hidden md:inline text-[11px] ${
-                                useLightTextOnTop
-                                    ? 'text-slate-200'
-                                    : 'text-slate-600 dark:text-slate-200'
-                            }`}
-                        >
-                            Magray Textiles — Luxury Handcrafted Suits • Thaan • All Over
-                        </span>
-                    </div>
-
-                    <div
-                        className={`flex items-center gap-2.5 sm:gap-4 text-[10px] sm:text-[11px] ${
-                            useLightTextOnTop
-                                ? 'text-slate-200 drop-shadow-[0_1px_2px_rgba(0,0,0,0.8)]'
-                                : 'text-slate-600 dark:text-slate-200 dark:drop-shadow-[0_1px_2px_rgba(0,0,0,0.8)]'
-                        }`}
-                    >
-                        <a
-                            href="tel:+917889330874"
-                            className={`flex items-center gap-1 transition-colors ${
-                                useLightTextOnTop
-                                    ? 'hover:text-amber-300'
-                                    : 'hover:text-amber-600 dark:hover:text-amber-300'
-                            }`}
-                            title="Call +91 7889330874"
-                        >
-                            <Phone
-                                size={11}
-                                className={`shrink-0 ${
-                                    useLightTextOnTop
-                                        ? 'text-amber-400'
-                                        : 'text-amber-600 dark:text-amber-400'
-                                }`}
-                            />
-                            <span className="hidden sm:inline">+91 7889330874</span>
-                            <span className="sm:hidden font-semibold">Call</span>
-                        </a>
+                <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-10 h-8 sm:h-9 flex items-center justify-between text-[10px] sm:text-[11px]">
+                    <div className="flex items-center gap-2 tracking-[0.14em] uppercase font-semibold truncate">
                         <span
                             className={
                                 useLightTextOnTop
-                                    ? 'text-white/30'
-                                    : 'text-slate-400/50 dark:text-white/30'
+                                    ? 'text-[#E6C992]'
+                                    : 'text-[#A67C37] dark:text-[#D4AF72]'
                             }
                         >
-                            |
+                            Magray Originals
                         </span>
+                        <span className="hidden md:inline opacity-60">•</span>
+                        <span className="hidden md:inline normal-case tracking-normal font-normal">
+                            Heritage Textiles from Srinagar, Kashmir — Suits, Thaan &amp; All Over
+                        </span>
+                    </div>
+
+                    <div className="flex items-center gap-2.5 sm:gap-4 shrink-0">
                         <a
-                            href="mailto:irshadsuhaib858@gmail.com"
+                            href={`tel:+${BUSINESS_CONTACT.phoneRaw}`}
                             className={`flex items-center gap-1 transition-colors ${
                                 useLightTextOnTop
-                                    ? 'hover:text-amber-300'
-                                    : 'hover:text-amber-600 dark:hover:text-amber-300'
+                                    ? 'hover:text-[#E6C992]'
+                                    : 'hover:text-[#5A1424] dark:hover:text-[#D4AF72]'
                             }`}
-                            title="Email irshadsuhaib858@gmail.com"
+                            title={`Call ${BUSINESS_CONTACT.phoneDisplay}`}
                         >
-                            <Mail
-                                size={11}
-                                className={`shrink-0 ${
-                                    useLightTextOnTop
-                                        ? 'text-amber-400'
-                                        : 'text-amber-600 dark:text-amber-400'
-                                }`}
-                            />
-                            <span className="hidden sm:inline">irshadsuhaib858@gmail.com</span>
+                            <Phone size={11} className="shrink-0" />
+                            <span className="hidden sm:inline">{BUSINESS_CONTACT.phoneDisplay}</span>
+                            <span className="sm:hidden font-semibold">Call</span>
+                        </a>
+                        <span className="opacity-35">|</span>
+                        <a
+                            href={`mailto:${BUSINESS_CONTACT.email}`}
+                            className={`flex items-center gap-1 transition-colors ${
+                                useLightTextOnTop
+                                    ? 'hover:text-[#E6C992]'
+                                    : 'hover:text-[#5A1424] dark:hover:text-[#D4AF72]'
+                            }`}
+                            title={`Email ${BUSINESS_CONTACT.email}`}
+                        >
+                            <Mail size={11} className="shrink-0" />
+                            <span className="hidden sm:inline">{BUSINESS_CONTACT.email}</span>
                             <span className="sm:hidden font-semibold">Email</span>
                         </a>
                     </div>
@@ -212,57 +159,51 @@ export default function Navbar({ overDarkHero = false }: { overDarkHero?: boolea
 
             {/* MAIN NAVBAR */}
             <nav
-                className={`bg-transparent border-none transition-all duration-300 ${
+                className={`bg-transparent transition-all duration-300 ${
                     isScrolled ? 'py-2 sm:py-2.5' : 'py-2.5 sm:py-3.5'
                 }`}
             >
                 <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-10 flex items-center justify-between gap-2">
                     {/* LOGO */}
-                    <Link href="/" className="flex items-center gap-2 sm:gap-3 group min-w-0">
-                        <div className="relative w-9 h-9 sm:w-11 sm:h-11 md:w-12 md:h-12 rounded-full overflow-hidden border-2 border-amber-500/80 shadow-lg shadow-amber-500/20 group-hover:scale-105 group-hover:border-amber-400 transition-all duration-300 bg-black shrink-0 ring-1 ring-black/10 dark:ring-white/20">
+                    <Link href="/" className="flex items-center gap-2.5 sm:gap-3 group min-w-0">
+                        <div className="relative w-9 h-9 sm:w-11 sm:h-11 rounded-full overflow-hidden border border-[#A67C37]/80 shadow-sm bg-[#110E0D] shrink-0">
                             <Image
                                 src="/images/logo.jpg"
                                 alt="Magray Textiles Logo"
                                 fill
-                                sizes="48px"
+                                sizes="44px"
                                 priority
                                 className="object-cover object-center"
                             />
                         </div>
 
-                        <div
-                            className={`flex flex-col min-w-0 ${
-                                useLightTextOnTop
-                                    ? 'drop-shadow-[0_2px_4px_rgba(0,0,0,0.9)]'
-                                    : 'dark:drop-shadow-[0_2px_4px_rgba(0,0,0,0.9)]'
-                            }`}
-                        >
+                        <div className="flex flex-col min-w-0">
                             <span
-                                className={`text-base sm:text-xl lg:text-2xl font-black tracking-tight leading-none truncate ${
+                                className={`font-serif text-lg sm:text-2xl font-semibold tracking-[0.06em] uppercase leading-none truncate ${
                                     useLightTextOnTop
-                                        ? 'text-white'
-                                        : 'text-slate-900 dark:text-white'
+                                        ? 'text-[#FAF7F2] drop-shadow-[0_1px_4px_rgba(0,0,0,0.7)]'
+                                        : 'text-[#1C1917] dark:text-[#F5EFE6]'
                                 }`}
                             >
-                                MAGRAY{' '}
+                                Magray{' '}
                                 <span
                                     className={
                                         useLightTextOnTop
-                                            ? 'text-amber-400'
-                                            : 'text-amber-600 dark:text-amber-400'
+                                            ? 'text-[#E6C992]'
+                                            : 'text-[#5A1424] dark:text-[#D4AF72]'
                                     }
                                 >
-                                    TEXTILES
+                                    Textiles
                                 </span>
                             </span>
                             <span
-                                className={`text-[8px] sm:text-[10px] font-bold tracking-[0.16em] sm:tracking-[0.2em] uppercase mt-0.5 sm:mt-1 truncate ${
+                                className={`text-[8px] sm:text-[9px] font-semibold tracking-[0.22em] uppercase mt-0.5 truncate ${
                                     useLightTextOnTop
-                                        ? 'text-slate-300'
-                                        : 'text-slate-600 dark:text-slate-300'
+                                        ? 'text-[#E6D5C3]'
+                                        : 'text-[#8A7E70] dark:text-[#BFB4A6]'
                                 }`}
                             >
-                                Suits • Thaan • All Over
+                                Srinagar • Heritage Weaves
                             </span>
                         </div>
                     </Link>
@@ -273,79 +214,66 @@ export default function Navbar({ overDarkHero = false }: { overDarkHero?: boolea
                             <div key={link.name} className="relative group">
                                 <Link
                                     href={link.href}
-                                    className={`relative flex items-center gap-1.5 px-4 py-2 text-sm font-bold transition-colors duration-200 ${
+                                    className={`relative flex items-center gap-1 px-4 py-2 text-xs font-semibold uppercase tracking-[0.14em] transition-colors ${
                                         useLightTextOnTop
-                                            ? 'text-white hover:text-amber-400 drop-shadow-[0_1.5px_3px_rgba(0,0,0,0.9)]'
-                                            : 'text-slate-900 hover:text-amber-600 dark:text-white dark:hover:text-amber-400 dark:drop-shadow-[0_1.5px_3px_rgba(0,0,0,0.9)]'
+                                            ? 'text-[#FAF7F2] hover:text-[#E6C992] drop-shadow-[0_1px_3px_rgba(0,0,0,0.7)]'
+                                            : 'text-[#1C1917] hover:text-[#5A1424] dark:text-[#F5EFE6] dark:hover:text-[#D4AF72]'
                                     }`}
                                 >
                                     <span>{link.name}</span>
-                                    {link.dropdown && (
-                                        <ChevronDown
-                                            size={14}
-                                            className={`transition-transform duration-300 group-hover:rotate-180 ${
-                                                useLightTextOnTop
-                                                    ? 'text-white/70 group-hover:text-amber-400'
-                                                    : 'text-slate-500 group-hover:text-amber-600 dark:text-white/70 dark:group-hover:text-amber-400'
-                                            }`}
-                                        />
-                                    )}
-                                    <span className="absolute bottom-0 left-4 right-4 h-0.5 bg-gradient-to-r from-amber-400 to-amber-600 scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left rounded-full" />
+                                    {link.dropdown && <ChevronDown size={13} className="opacity-70 group-hover:rotate-180 transition-transform" />}
+                                    <span className="absolute bottom-0 left-4 right-4 h-px bg-[#A67C37] dark:bg-[#D4AF72] scale-x-0 group-hover:scale-x-100 transition-transform origin-left" />
                                 </Link>
 
-                                {/* PRODUCTS DROPDOWN */}
                                 {link.dropdown && (
-                                    <div className="absolute top-full left-0 pt-3 opacity-0 invisible group-hover:opacity-100 group-hover:visible translate-y-2 group-hover:translate-y-0 transition-all duration-300 w-[400px]">
-                                        <div className="bg-white/95 text-slate-900 border border-slate-200 shadow-[0_20px_50px_rgba(15,23,42,0.18)] dark:bg-[#0B0A16]/95 dark:text-white dark:border-white/15 dark:shadow-[0_20px_50px_rgba(0,0,0,0.85)] backdrop-blur-2xl rounded-2xl p-2.5 overflow-hidden">
-                                            <div className="p-3 bg-gradient-to-r from-amber-50 to-slate-50 border border-amber-200/70 dark:from-white/10 dark:to-white/5 dark:border-white/10 rounded-xl mb-2">
-                                                <div className="flex items-center justify-between">
-                                                    <p className="text-sm font-bold text-slate-900 dark:text-white">
-                                                        Fabric Collections
+                                    <div className="absolute top-full left-0 pt-3 opacity-0 invisible group-hover:opacity-100 group-hover:visible translate-y-2 group-hover:translate-y-0 transition-all duration-200 w-[390px]">
+                                        <div className="bg-[#FAF7F2] dark:bg-[#181312] border border-[#D9CBB6] dark:border-[#D4AF72]/25 shadow-2xl p-3">
+                                            <div className="p-3 bg-[#F2ECE1] dark:bg-[#14100F] border border-[#E6DDD0] dark:border-[#D4AF72]/15 mb-2 flex items-center justify-between">
+                                                <div>
+                                                    <p className="font-serif text-lg font-medium text-[#1C1917] dark:text-[#F5EFE6]">
+                                                        Fabric Archive
                                                     </p>
-                                                    <span className="text-[10px] uppercase font-bold bg-amber-500/15 text-amber-800 border border-amber-500/30 dark:bg-amber-400/20 dark:text-amber-300 dark:border-amber-400/30 px-2 py-0.5 rounded-full">
-                                                        13 Fabrics
-                                                    </span>
+                                                    <p className="text-[11px] text-[#5C534A] dark:text-[#BFB4A6]">
+                                                        Suits, Thaan &amp; All Over cuts
+                                                    </p>
                                                 </div>
-                                                <p className="text-xs text-slate-600 dark:text-slate-300 mt-0.5">
-                                                    Available in Suits, Thaan, and All Over cuts
-                                                </p>
+                                                <span className="text-[10px] font-bold uppercase tracking-[0.14em] bg-[#5A1424] text-[#FAF7F2] dark:bg-[#D4AF72] dark:text-[#110E0D] px-2.5 py-1">
+                                                    18 Fabrics
+                                                </span>
                                             </div>
 
-                                            <div className="space-y-1">
-                                                {featuredProducts.map((item) => {
-                                                    const IconComponent = item.icon;
+                                            <div className="space-y-0.5">
+                                                {featuredCollections.map((item) => {
+                                                    const Icon = item.icon;
                                                     return (
                                                         <Link
                                                             key={item.name}
                                                             href={item.href}
-                                                            className="flex items-start gap-3 p-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-white/10 transition-colors group/item"
+                                                            className="flex items-start gap-3 p-2.5 hover:bg-[#F2ECE1] dark:hover:bg-[#1E1816] transition-colors group/item"
                                                         >
-                                                            <div className="w-8 h-8 rounded-lg bg-amber-500/15 text-amber-700 border border-amber-500/30 dark:bg-amber-500/20 dark:text-amber-300 dark:border-amber-400/30 flex items-center justify-center shrink-0 group-hover/item:bg-amber-500 group-hover/item:text-slate-950 transition-colors">
-                                                                <IconComponent size={16} />
+                                                            <div className="w-8 h-8 border border-[#D9CBB6] dark:border-[#D4AF72]/25 text-[#5A1424] dark:text-[#D4AF72] flex items-center justify-center shrink-0">
+                                                                <Icon size={15} strokeWidth={1.5} />
                                                             </div>
                                                             <div className="flex-1 min-w-0">
-                                                                <p className="text-xs font-bold text-slate-900 group-hover/item:text-amber-700 dark:text-white dark:group-hover/item:text-amber-400 transition-colors">
+                                                                <p className="text-xs font-bold text-[#1C1917] dark:text-[#F5EFE6] group-hover/item:text-[#5A1424] dark:group-hover/item:text-[#D4AF72]">
                                                                     {item.name}
                                                                 </p>
-                                                                <p className="text-[11px] text-slate-500 dark:text-slate-400 line-clamp-1 mt-0.5">
+                                                                <p className="text-[11px] text-[#5C534A] dark:text-[#BFB4A6] truncate">
                                                                     {item.desc}
                                                                 </p>
                                                             </div>
-                                                            <ArrowUpRight
-                                                                size={14}
-                                                                className="text-slate-400 group-hover/item:text-amber-600 dark:text-slate-500 dark:group-hover/item:text-amber-400 transition-colors mt-0.5"
-                                                            />
+                                                            <ArrowUpRight size={13} className="text-[#8A7E70] mt-0.5" />
                                                         </Link>
                                                     );
                                                 })}
                                             </div>
 
-                                            <div className="mt-2 pt-2 border-t border-slate-200 dark:border-white/10 px-2 pb-1">
+                                            <div className="mt-2 pt-2 border-t border-[#E6DDD0] dark:border-[#D4AF72]/15">
                                                 <Link
                                                     href="/products"
-                                                    className="flex items-center justify-between text-xs font-bold text-amber-700 hover:text-amber-900 dark:text-amber-300 dark:hover:text-amber-200 transition-colors py-1.5 px-2 rounded-lg hover:bg-slate-100 dark:hover:bg-white/5"
+                                                    className="flex items-center justify-between text-[11px] font-bold uppercase tracking-[0.14em] text-[#5A1424] dark:text-[#D4AF72] py-2 px-2 hover:bg-[#F2ECE1] dark:hover:bg-[#1E1816]"
                                                 >
-                                                    <span>Explore All 13 Fabrics Catalog</span>
+                                                    <span>Explore All 18 Fabrics</span>
                                                     <ArrowUpRight size={14} />
                                                 </Link>
                                             </div>
@@ -356,50 +284,44 @@ export default function Navbar({ overDarkHero = false }: { overDarkHero?: boolea
                         ))}
                     </div>
 
-                    {/* RIGHT ACTIONS (DESKTOP + MOBILE THEME TOGGLE IN TOP RIGHT CORNER) */}
+                    {/* RIGHT ACTIONS */}
                     <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
-                        {/* Desktop CTA buttons */}
                         <div className="hidden lg:flex items-center gap-2.5">
                             <a
-                                href="https://wa.me/917889330874?text=Hello%20Magray%20Textiles,%20I%20am%20interested%20in%20your%20fabrics."
+                                href={`https://wa.me/${BUSINESS_CONTACT.phoneRaw}?text=${encodeURIComponent(
+                                    'Hello Magray Textiles, I would like a fabric quotation.'
+                                )}`}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="flex items-center gap-1.5 px-3.5 py-2.5 rounded-full bg-[#25D366] hover:bg-[#20BD5A] text-slate-950 font-black text-xs uppercase tracking-wider shadow-md transition-all hover:scale-105"
+                                aria-label="WhatsApp Magray Textiles"
+                                className={`inline-flex items-center gap-1.5 px-3.5 py-2.5 border text-[11px] font-bold uppercase tracking-[0.14em] transition-colors ${
+                                    useLightTextOnTop
+                                        ? 'border-white/30 bg-white/10 text-[#FAF7F2] hover:bg-white/20'
+                                        : 'border-[#D9CBB6] text-[#1C1917] hover:border-[#25D366] hover:text-[#25D366] dark:border-[#D4AF72]/30 dark:text-[#F5EFE6]'
+                                }`}
                             >
-                                <MessageCircle size={15} className="fill-current" />
+                                <MessageCircle size={14} />
                                 <span>WhatsApp</span>
                             </a>
 
                             <Link
                                 href="/contact"
-                                className={`flex items-center gap-1.5 px-5 py-2.5 rounded-full border font-bold text-xs uppercase tracking-wider backdrop-blur-md transition-all duration-200 hover:border-amber-400 ${
-                                    useLightTextOnTop
-                                        ? 'bg-white/10 hover:bg-white/20 border-white/20 text-white'
-                                        : 'bg-slate-900/5 hover:bg-slate-900/10 border-slate-900/15 text-slate-900 dark:bg-white/10 dark:hover:bg-white/20 dark:border-white/20 dark:text-white'
-                                }`}
+                                className="inline-flex items-center gap-1.5 px-4 py-2.5 bg-[#5A1424] hover:bg-[#3F0D18] text-[#FAF7F2] dark:bg-[#D4AF72] dark:hover:bg-[#E2C28E] dark:text-[#110E0D] text-[11px] font-bold uppercase tracking-[0.14em] transition-colors"
                             >
-                                <span>Inquire Now</span>
-                                <ArrowUpRight
-                                    size={14}
-                                    className={
-                                        useLightTextOnTop
-                                            ? 'text-amber-400'
-                                            : 'text-amber-600 dark:text-amber-400'
-                                    }
-                                />
+                                <span>Request Quote</span>
+                                <ArrowUpRight size={13} />
                             </Link>
                         </div>
 
-                        {/* DARK / LIGHT MODE TOGGLE (TOP RIGHT CORNER ON BOTH DESKTOP & MOBILE) */}
                         <ThemeToggle onDarkSurface={useLightTextOnTop} />
 
-                        {/* MOBILE MENU TOGGLE BUTTON */}
                         <button
+                            type="button"
                             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                            className={`lg:hidden w-9 h-9 sm:w-10 sm:h-10 rounded-xl border flex items-center justify-center transition-colors ${
+                            className={`lg:hidden w-9 h-9 sm:w-10 sm:h-10 border flex items-center justify-center transition-colors cursor-pointer ${
                                 useLightTextOnTop
-                                    ? 'bg-white/15 hover:bg-white/25 border-white/20 text-white'
-                                    : 'bg-slate-900/5 hover:bg-slate-900/10 border-slate-900/15 text-slate-900 dark:bg-white/10 dark:hover:bg-white/20 dark:border-white/15 dark:text-white'
+                                    ? 'bg-white/10 border-white/25 text-[#FAF7F2]'
+                                    : 'bg-[#F2ECE1] border-[#D9CBB6] text-[#1C1917] dark:bg-white/10 dark:border-[#D4AF72]/30 dark:text-[#F5EFE6]'
                             }`}
                             aria-label="Toggle navigation menu"
                         >
@@ -408,42 +330,41 @@ export default function Navbar({ overDarkHero = false }: { overDarkHero?: boolea
                     </div>
                 </div>
 
-                {/* MOBILE MENU ACCORDION (FROSTED GLASS) */}
+                {/* MOBILE MENU */}
                 <div
                     className={`lg:hidden overflow-hidden transition-all duration-300 ease-in-out ${
                         mobileMenuOpen
-                            ? 'max-h-[85vh] opacity-100 border-t border-slate-200 dark:border-white/10 mt-2 pt-2 overflow-y-auto'
+                            ? 'max-h-[85vh] opacity-100 border-t border-[#E6DDD0] dark:border-[#D4AF72]/15 mt-2 pt-2 overflow-y-auto'
                             : 'max-h-0 opacity-0 pointer-events-none'
                     }`}
                 >
-                    <div className="px-3 sm:px-6 pb-6 space-y-2 bg-white/95 dark:bg-[#0B0A16]/95 backdrop-blur-2xl rounded-2xl mx-2 sm:mx-4 mt-2 border border-slate-200 dark:border-white/10 shadow-2xl">
+                    <div className="px-3 sm:px-6 pb-6 space-y-1 bg-[#FAF7F2] dark:bg-[#14100F] mx-2 sm:mx-4 mt-2 border border-[#D9CBB6] dark:border-[#D4AF72]/20 shadow-2xl">
                         {navLinks.map((link) => (
                             <div key={link.name}>
                                 {link.dropdown ? (
                                     <div>
                                         <button
+                                            type="button"
                                             onClick={() => setMobileProductsOpen(!mobileProductsOpen)}
-                                            className="w-full flex items-center justify-between px-4 py-3 rounded-xl text-slate-900 dark:text-white font-bold hover:bg-slate-100 dark:hover:bg-white/10 transition-colors"
+                                            className="w-full flex items-center justify-between px-4 py-3 text-xs font-bold uppercase tracking-[0.14em] text-[#1C1917] dark:text-[#F5EFE6] border-b border-[#E6DDD0]/60 dark:border-white/5"
                                         >
                                             <span>{link.name}</span>
                                             <ChevronDown
-                                                size={16}
-                                                className={`transition-transform duration-300 ${
-                                                    mobileProductsOpen
-                                                        ? 'rotate-180 text-amber-600 dark:text-amber-400'
-                                                        : 'text-slate-400'
+                                                size={15}
+                                                className={`transition-transform ${
+                                                    mobileProductsOpen ? 'rotate-180 text-[#A67C37]' : ''
                                                 }`}
                                             />
                                         </button>
 
                                         {mobileProductsOpen && (
-                                            <div className="ml-3 pl-3 border-l-2 border-amber-500/60 dark:border-amber-400/60 space-y-1 my-1">
-                                                {featuredProducts.map((item) => (
+                                            <div className="ml-4 pl-3 border-l border-[#A67C37]/50 space-y-1 my-2">
+                                                {featuredCollections.map((item) => (
                                                     <Link
                                                         key={item.name}
                                                         href={item.href}
                                                         onClick={() => setMobileMenuOpen(false)}
-                                                        className="block px-3 py-2 text-xs font-semibold text-slate-600 hover:text-amber-700 hover:bg-slate-100 dark:text-slate-300 dark:hover:text-amber-400 rounded-lg dark:hover:bg-white/5"
+                                                        className="block px-3 py-2 text-xs text-[#5C534A] dark:text-[#BFB4A6] hover:text-[#5A1424] dark:hover:text-[#D4AF72]"
                                                     >
                                                         {item.name}
                                                     </Link>
@@ -451,9 +372,9 @@ export default function Navbar({ overDarkHero = false }: { overDarkHero?: boolea
                                                 <Link
                                                     href="/products"
                                                     onClick={() => setMobileMenuOpen(false)}
-                                                    className="block px-3 py-2 text-xs font-bold text-amber-700 dark:text-amber-400 rounded-lg hover:bg-slate-100 dark:hover:bg-white/5"
+                                                    className="block px-3 py-2 text-xs font-bold text-[#5A1424] dark:text-[#D4AF72]"
                                                 >
-                                                    All 13 Fabrics Collection →
+                                                    All 18 Fabrics Archive →
                                                 </Link>
                                             </div>
                                         )}
@@ -462,32 +383,34 @@ export default function Navbar({ overDarkHero = false }: { overDarkHero?: boolea
                                     <Link
                                         href={link.href}
                                         onClick={() => setMobileMenuOpen(false)}
-                                        className="flex items-center justify-between px-4 py-3 rounded-xl text-slate-900 dark:text-white font-bold hover:bg-slate-100 hover:text-amber-700 dark:hover:bg-white/10 dark:hover:text-amber-400 transition-colors"
+                                        className="flex items-center justify-between px-4 py-3 text-xs font-bold uppercase tracking-[0.14em] text-[#1C1917] dark:text-[#F5EFE6] border-b border-[#E6DDD0]/60 dark:border-white/5"
                                     >
                                         <span>{link.name}</span>
-                                        <ArrowUpRight size={14} className="text-slate-400" />
+                                        <ArrowUpRight size={14} className="text-[#A67C37]" />
                                     </Link>
                                 )}
                             </div>
                         ))}
 
-                        <div className="pt-2 grid grid-cols-2 gap-2">
+                        <div className="pt-4 grid grid-cols-2 gap-2">
                             <a
-                                href="https://wa.me/917889330874?text=Hello%20Magray%20Textiles,%20I%20am%20interested%20in%20your%20fabrics."
+                                href={`https://wa.me/${BUSINESS_CONTACT.phoneRaw}?text=${encodeURIComponent(
+                                    'Hello Magray Textiles, I am interested in your fabrics.'
+                                )}`}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="flex items-center justify-center gap-1.5 py-3.5 rounded-full bg-[#25D366] text-slate-950 font-black text-xs uppercase tracking-wider shadow-sm"
+                                className="flex items-center justify-center gap-1.5 py-3 border border-[#D9CBB6] dark:border-[#D4AF72]/30 text-[#1C1917] dark:text-[#F5EFE6] text-[11px] font-bold uppercase tracking-[0.14em]"
                             >
-                                <MessageCircle size={16} className="fill-current" />
+                                <MessageCircle size={14} />
                                 <span>WhatsApp</span>
                             </a>
                             <Link
                                 href="/contact"
                                 onClick={() => setMobileMenuOpen(false)}
-                                className="flex items-center justify-center gap-1.5 py-3.5 rounded-full bg-slate-900/10 hover:bg-slate-900/15 border border-slate-900/15 text-slate-900 dark:bg-white/15 dark:hover:bg-white/25 dark:border-white/20 dark:text-white font-black text-xs uppercase tracking-wider shadow-sm"
+                                className="flex items-center justify-center gap-1.5 py-3 bg-[#5A1424] text-[#FAF7F2] dark:bg-[#D4AF72] dark:text-[#110E0D] text-[11px] font-bold uppercase tracking-[0.14em]"
                             >
-                                <span>Inquire</span>
-                                <ArrowUpRight size={15} />
+                                <span>Quote</span>
+                                <ArrowUpRight size={13} />
                             </Link>
                         </div>
                     </div>
