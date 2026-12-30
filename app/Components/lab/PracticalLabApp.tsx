@@ -85,9 +85,9 @@ export default function PracticalLabApp() {
     };
 
     return (
-        <div className="min-h-screen bg-slate-50 text-slate-900 dark:bg-[#060913] dark:text-white transition-colors duration-300">
+        <div className="min-h-screen bg-slate-50 text-slate-900 dark:bg-[#060913] dark:text-white transition-colors duration-300 overflow-x-clip">
             {/* HERO BANNER */}
-            <section className="relative min-h-[540px] sm:min-h-[600px] flex items-center overflow-hidden pt-28 pb-16 sm:pt-32 sm:pb-20 bg-[#0A0E17]">
+            <section className="relative min-h-[480px] sm:min-h-[600px] flex items-center overflow-hidden pt-24 pb-10 sm:pt-32 sm:pb-20 bg-[#0A0E17]">
                 <Image
                     src="/images/lab/sewing-machine-hero.webp"
                     alt="Close-up photograph of a classic sewing machine needle, presser foot, tension dial, and stitch controls on a warm wooden workshop table"
@@ -121,11 +121,11 @@ export default function PracticalLabApp() {
                             A hands-on interactive learning studio built by Magray Textiles. Master sewing machine anatomy, simulate 6 real stitch patterns on woven fabrics, study authentic Kashmiri embroidery traditions, and verify your craft with scored practical assessments.
                         </p>
 
-                        <div className="flex flex-wrap items-center gap-3 pt-2">
+                        <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2.5 sm:gap-3 pt-2">
                             <button
                                 type="button"
                                 onClick={() => jumpToTab('machine')}
-                                className="inline-flex items-center gap-2 rounded-full bg-amber-500 hover:bg-amber-400 px-6 py-3.5 text-xs sm:text-sm font-black uppercase tracking-wider text-slate-950 shadow-lg shadow-amber-500/25 transition-all hover:scale-[1.02]"
+                                className="inline-flex items-center justify-center gap-2 rounded-full bg-amber-500 hover:bg-amber-400 px-6 py-3.5 text-xs sm:text-sm font-black uppercase tracking-wider text-slate-950 shadow-lg shadow-amber-500/25 transition-all hover:scale-[1.02] touch-manipulation"
                             >
                                 <span>Start Learning</span>
                                 <ArrowRight size={16} />
@@ -133,7 +133,7 @@ export default function PracticalLabApp() {
                             <button
                                 type="button"
                                 onClick={() => jumpToTab('simulator')}
-                                className="inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/10 hover:bg-white/20 px-6 py-3.5 text-xs sm:text-sm font-bold uppercase tracking-wider text-white backdrop-blur-md transition-all"
+                                className="inline-flex items-center justify-center gap-2 rounded-full border border-white/30 bg-white/10 hover:bg-white/20 px-6 py-3.5 text-xs sm:text-sm font-bold uppercase tracking-wider text-white backdrop-blur-md transition-all touch-manipulation"
                             >
                                 <Play size={15} />
                                 <span>Open Stitch Simulator</span>
@@ -168,10 +168,10 @@ export default function PracticalLabApp() {
             {/* STICKY LAB WORKSPACE TABS */}
             <div
                 ref={workspaceRef}
-                className="sticky top-[88px] sm:top-[100px] z-30 border-b border-slate-200 bg-white/95 backdrop-blur-xl dark:border-white/10 dark:bg-[#080C17]/95"
+                className="sticky top-[84px] sm:top-[96px] lg:top-[104px] z-30 border-b border-slate-200 bg-white/95 backdrop-blur-xl dark:border-white/10 dark:bg-[#080C17]/95"
             >
                 <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-10">
-                    <div className="flex items-center gap-1.5 overflow-x-auto py-3 no-scrollbar">
+                    <div className="flex items-center gap-1.5 overflow-x-auto py-2.5 sm:py-3 no-scrollbar">
                         {LAB_TABS.map((tab) => {
                             const Icon = tab.icon;
                             const active = activeTab === tab.id;
@@ -196,7 +196,7 @@ export default function PracticalLabApp() {
             </div>
 
             {/* ACTIVE MODULE CONTENT */}
-            <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-8 sm:py-12">
+            <main className="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-10 py-6 sm:py-12">
                 {activeTab === 'dashboard' && (
                     <StudentDashboard
                         progress={progress}

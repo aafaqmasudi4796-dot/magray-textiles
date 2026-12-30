@@ -174,7 +174,7 @@ export default function AssessmentsModule({
     return (
         <div className="space-y-6">
             {/* Header */}
-            <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-white/10 dark:bg-[#0D1323] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 dark:border-white/10 dark:bg-[#0D1323] flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
                 <div>
                     <p className="text-[11px] font-black uppercase tracking-[0.2em] text-amber-600 dark:text-amber-400">
                         Interactive Module 06 • Practical Evaluations
@@ -202,7 +202,7 @@ export default function AssessmentsModule({
             </div>
 
             {/* Assessment Mode Tabs */}
-            <div className="flex items-center gap-2 overflow-x-auto pb-1">
+            <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 -mx-3.5 px-3.5 sm:mx-0 sm:px-0">
                 {QUIZ_TABS.map((t) => {
                     const Icon = t.icon;
                     const active = mode === t.id;
@@ -280,7 +280,7 @@ export default function AssessmentsModule({
                             return (
                                 <div
                                     key={q.id}
-                                    className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-white/10 dark:bg-[#0D1323] space-y-3"
+                                    className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 dark:border-white/10 dark:bg-[#0D1323] space-y-3"
                                 >
                                     <p className="text-sm font-black text-slate-900 dark:text-white">
                                         <span className="text-amber-600 dark:text-amber-400 mr-2">Q{qIdx + 1}.</span>
@@ -354,7 +354,7 @@ export default function AssessmentsModule({
             {/* MODE 2: IDENTIFY THE MACHINE PART */}
             {mode === 'machine_id' && (
                 <div className="space-y-4">
-                    <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-white/10 dark:bg-[#0D1323] space-y-3">
+                    <div className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 dark:border-white/10 dark:bg-[#0D1323] space-y-3">
                         <div className="flex flex-wrap items-center justify-between gap-3">
                             <span className="text-xs font-black uppercase tracking-wider text-amber-600 dark:text-amber-400">
                                 Challenge {machineIdx + 1} of {MACHINE_ID_TARGETS.length}
@@ -468,7 +468,7 @@ export default function AssessmentsModule({
                             return (
                                 <div
                                     key={item.stitchId}
-                                    className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-white/10 dark:bg-[#0D1323] space-y-3"
+                                    className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 dark:border-white/10 dark:bg-[#0D1323] space-y-3"
                                 >
                                     <p className="text-xs font-black uppercase tracking-wider text-amber-600 dark:text-amber-400">
                                         Stitch Sample #{idx + 1}

@@ -46,7 +46,7 @@ export default function ContactForm() {
                             placeholder="Full name"
                             value={name}
                             onChange={(e) => setName(e.target.value)}
-                            className="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-white text-slate-900 placeholder-slate-400 dark:border-white/15 dark:bg-[#191828] dark:text-white dark:placeholder-slate-500 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500/20 focus:border-amber-500 transition-colors"
+                            className="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-white text-slate-900 placeholder-slate-400 dark:border-white/15 dark:bg-[#191828] dark:text-white dark:placeholder-slate-500 text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-amber-500/20 focus:border-amber-500 transition-colors"
                         />
                     </div>
                     <div>
@@ -59,7 +59,7 @@ export default function ContactForm() {
                             placeholder="you@example.com"
                             value={email}
                             onChange={(e) => setEmail(e.target.value)}
-                            className="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-white text-slate-900 placeholder-slate-400 dark:border-white/15 dark:bg-[#191828] dark:text-white dark:placeholder-slate-500 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500/20 focus:border-amber-500 transition-colors"
+                            className="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-white text-slate-900 placeholder-slate-400 dark:border-white/15 dark:bg-[#191828] dark:text-white dark:placeholder-slate-500 text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-amber-500/20 focus:border-amber-500 transition-colors"
                         />
                     </div>
                 </div>
@@ -71,7 +71,7 @@ export default function ContactForm() {
                     <select
                         value={fabric}
                         onChange={(e) => setFabric(e.target.value)}
-                        className="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-white text-slate-800 dark:border-white/15 dark:bg-[#191828] dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-amber-500/20 focus:border-amber-500 transition-colors"
+                        className="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-white text-slate-800 dark:border-white/15 dark:bg-[#191828] dark:text-white text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-amber-500/20 focus:border-amber-500 transition-colors"
                     >
                         <option>Cotton (Suits / Thaan / All Over)</option>
                         <option>Linen (Suits / Thaan / All Over)</option>
@@ -99,7 +99,7 @@ export default function ContactForm() {
                         placeholder="Specify color requirements, meterage, cuts, or wholesale details..."
                         value={message}
                         onChange={(e) => setMessage(e.target.value)}
-                        className="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-white text-slate-900 placeholder-slate-400 dark:border-white/15 dark:bg-[#191828] dark:text-white dark:placeholder-slate-500 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500/20 focus:border-amber-500 transition-colors"
+                        className="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-white text-slate-900 placeholder-slate-400 dark:border-white/15 dark:bg-[#191828] dark:text-white dark:placeholder-slate-500 text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-amber-500/20 focus:border-amber-500 transition-colors"
                     />
                 </div>
 

@@ -267,7 +267,7 @@ export default function Hero() {
             onMouseLeave={() => {
                 if (!isMobile) setIsPaused(false);
             }}
-            className="relative w-full min-h-[690px] sm:min-h-[740px] lg:min-h-[840px] bg-[#F7F6F2] text-slate-900 dark:bg-[#07060D] dark:text-white overflow-hidden select-none flex flex-col justify-between mt-0 transition-colors duration-300"
+            className="relative w-full min-h-[620px] sm:min-h-[740px] lg:min-h-[840px] bg-[#F7F6F2] text-slate-900 dark:bg-[#07060D] dark:text-white overflow-hidden select-none flex flex-col justify-between mt-0 transition-colors duration-300"
         >
             {/* AMBIENT RADIAL LIGHTING & GLOW */}
             <div
@@ -326,9 +326,9 @@ export default function Hero() {
             </div>
 
             {/* MASSIVE GLOWING BACKDROP WATERMARK */}
-            <div className="absolute top-[38%] left-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none z-0 select-none">
+            <div className="absolute top-[42%] sm:top-[38%] left-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none z-0 select-none max-w-full overflow-hidden">
                 <span
-                    className="text-7xl sm:text-9xl lg:text-[14rem] font-black uppercase tracking-[0.08em] opacity-15"
+                    className="block whitespace-nowrap text-5xl sm:text-9xl lg:text-[14rem] font-black uppercase tracking-[0.08em] opacity-15"
                     style={{
                         color: 'transparent',
                         WebkitTextStroke: isDark
@@ -379,7 +379,7 @@ export default function Hero() {
 
                 {/* 3D PERSPECTIVE STAGE */}
                 <div
-                    className="relative w-full max-w-6xl h-[380px] sm:h-[460px] lg:h-[500px] flex items-center justify-center"
+                    className="relative w-full max-w-6xl h-[350px] sm:h-[460px] lg:h-[500px] flex items-center justify-center"
                     style={{ perspective: isMobile ? '900px' : '1400px', transformStyle: 'preserve-3d' }}
                 >
                     {items.map((item, idx) => {
@@ -394,12 +394,12 @@ export default function Hero() {
                         const isCenter = offset === 0;
 
                         // Cylindrical 3D math: tighter spacing on mobile so cards don't overlap arrows
-                        const spacing = isMobile ? 120 : 280;
+                        const spacing = isMobile ? 105 : 280;
                         const xOffset = offset * spacing;
-                        const zOffset = -Math.abs(offset) * (isMobile ? 50 : 110) + (isCenter ? 30 : 0);
+                        const zOffset = -Math.abs(offset) * (isMobile ? 55 : 110) + (isCenter ? 30 : 0);
                         const rotateY = -offset * (isMobile ? 18 : 26);
-                        const scale = isCenter ? 1 : (isMobile ? 0.76 : 0.84) - Math.abs(offset) * 0.05;
-                        const opacity = isCenter ? 1 : Math.max(0.25, 0.85 - Math.abs(offset) * 0.35);
+                        const scale = isCenter ? 1 : (isMobile ? 0.72 : 0.84) - Math.abs(offset) * 0.05;
+                        const opacity = isCenter ? 1 : Math.max(0.22, 0.85 - Math.abs(offset) * 0.35);
 
                         return (
                             <motion.div
@@ -444,8 +444,8 @@ export default function Hero() {
                                 }}
                                 style={{
                                     transformStyle: 'preserve-3d',
-                                    width: isMobile ? 'min(300px, 78vw)' : 'min(330px, 78vw)',
-                                    height: isMobile ? 'min(410px, 84vw)' : 'min(430px, 86vw)',
+                                    width: isMobile ? 'min(276px, calc(100vw - 98px))' : 'min(330px, 78vw)',
+                                    height: isMobile ? 'clamp(330px, 88vw, 350px)' : 'min(430px, 86vw)',
                                 }}
                             >
                                 {/* THE CURVED GLASS CARD */}

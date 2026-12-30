@@ -486,7 +486,7 @@ export default function StitchSimulator({
     return (
         <div className="space-y-6">
             {/* Header */}
-            <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-white/10 dark:bg-[#0D1323] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 dark:border-white/10 dark:bg-[#0D1323] flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
                 <div>
                     <p className="text-[11px] font-black uppercase tracking-[0.2em] text-amber-600 dark:text-amber-400">
                         Interactive Module 02 • Real-Time Canvas Simulation
@@ -549,19 +549,19 @@ export default function StitchSimulator({
                         </div>
                         <canvas
                             ref={canvasRef}
-                            width={760}
-                            height={250}
+                            width={680}
+                            height={280}
                             className="w-full h-auto block"
                         />
                     </div>
 
                     {/* Action Controls + Telemetry */}
-                    <div className="flex flex-wrap items-center justify-between gap-3">
-                        <div className="flex flex-wrap items-center gap-2">
+                    <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center justify-between gap-2.5 sm:gap-3">
+                        <div className="flex items-center gap-2 w-full sm:w-auto">
                             <button
                                 type="button"
                                 onClick={handleRunToggle}
-                                className="inline-flex items-center gap-2 rounded-xl bg-amber-500 hover:bg-amber-400 px-5 py-2.5 text-xs font-black uppercase tracking-wider text-slate-950 shadow transition-colors"
+                                className="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 rounded-xl bg-amber-500 hover:bg-amber-400 px-4 sm:px-5 py-2.5 text-xs font-black uppercase tracking-wider text-slate-950 shadow transition-colors touch-manipulation"
                             >
                                 {isRunning ? <Pause size={15} /> : <Play size={15} />}
                                 <span>{isRunning ? 'Pause' : progressPct >= 100 ? 'Re-Stitch' : 'Run Stitch'}</span>
@@ -569,7 +569,7 @@ export default function StitchSimulator({
                             <button
                                 type="button"
                                 onClick={handleStep}
-                                className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white hover:border-amber-500/60 px-4 py-2.5 text-xs font-bold text-slate-800 dark:border-white/15 dark:bg-white/5 dark:text-white transition-colors"
+                                className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-white hover:border-amber-500/60 px-3.5 sm:px-4 py-2.5 text-xs font-bold text-slate-800 dark:border-white/15 dark:bg-white/5 dark:text-white transition-colors touch-manipulation"
                             >
                                 <StepForward size={15} />
                                 <span>Step</span>
@@ -577,20 +577,20 @@ export default function StitchSimulator({
                             <button
                                 type="button"
                                 onClick={handleReset}
-                                className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white hover:border-rose-500/60 px-4 py-2.5 text-xs font-bold text-slate-800 dark:border-white/15 dark:bg-white/5 dark:text-white transition-colors"
+                                className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-white hover:border-rose-500/60 px-3.5 sm:px-4 py-2.5 text-xs font-bold text-slate-800 dark:border-white/15 dark:bg-white/5 dark:text-white transition-colors touch-manipulation"
                             >
                                 <RotateCcw size={15} />
-                                <span>Reset</span>
+                                <span className="hidden xs:inline sm:inline">Reset</span>
                             </button>
                         </div>
 
-                        <div className={`rounded-xl border px-3 py-1.5 text-xs font-bold ${tensionStatus.tone}`}>
+                        <div className={`w-full sm:w-auto text-center rounded-xl border px-3 py-1.5 text-xs font-bold ${tensionStatus.tone}`}>
                             {tensionStatus.label}
                         </div>
                     </div>
 
                     {/* Stitch Information Card */}
-                    <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-white/10 dark:bg-[#0D1323] grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 dark:border-white/10 dark:bg-[#0D1323] grid grid-cols-1 sm:grid-cols-3 gap-4">
                         <div className="sm:col-span-2 space-y-1.5">
                             <h3 className="text-base font-black text-slate-900 dark:text-white">
                                 {activeStitch.name}
@@ -620,7 +620,7 @@ export default function StitchSimulator({
                 </div>
 
                 {/* Controls Panel */}
-                <div className="lg:col-span-4 rounded-2xl border border-slate-200 bg-white p-5 dark:border-white/10 dark:bg-[#0D1323] space-y-5">
+                <div className="lg:col-span-4 rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 dark:border-white/10 dark:bg-[#0D1323] space-y-5">
                     <div className="flex items-center gap-2 text-sm font-black text-slate-900 dark:text-white">
                         <Sliders size={16} className="text-amber-500" />
                         <span>Machine Settings</span>

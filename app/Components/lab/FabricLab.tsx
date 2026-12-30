@@ -43,7 +43,7 @@ export default function FabricLab({ studiedFabrics, onStudyFabric }: FabricLabPr
     return (
         <div className="space-y-6">
             {/* Header */}
-            <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-white/10 dark:bg-[#0D1323] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 dark:border-white/10 dark:bg-[#0D1323] flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
                 <div>
                     <p className="text-[11px] font-black uppercase tracking-[0.2em] text-amber-600 dark:text-amber-400">
                         Interactive Module 03 • Fiber & Weave Identification
@@ -72,7 +72,7 @@ export default function FabricLab({ studiedFabrics, onStudyFabric }: FabricLabPr
 
             {/* Filter Tabs + Progress */}
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                <div className="flex items-center gap-1.5 overflow-x-auto pb-1">
+                <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1 -mx-3.5 px-3.5 sm:mx-0 sm:px-0">
                     {GROUPS.map((g) => (
                         <button
                             key={g}
@@ -138,29 +138,29 @@ export default function FabricLab({ studiedFabrics, onStudyFabric }: FabricLabPr
 
             {/* Side-by-Side Compare View */}
             {compareMode ? (
-                <div className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 dark:border-white/10 dark:bg-[#0D1323] space-y-5">
+                <div className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-6 dark:border-white/10 dark:bg-[#0D1323] space-y-4 sm:space-y-5">
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                         <h3 className="text-lg font-black text-slate-900 dark:text-white">
                             Side-by-Side Textile Comparison
                         </h3>
-                        <div className="flex flex-wrap items-center gap-2 text-xs">
+                        <div className="flex flex-col sm:flex-row sm:items-center gap-2 text-xs w-full sm:w-auto">
                             <select
                                 value={selectedId}
                                 onChange={(e) => handleSelect(e.target.value)}
-                                className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 font-bold text-slate-800 dark:border-white/20 dark:bg-slate-900 dark:text-white"
+                                className="w-full sm:w-auto rounded-lg border border-slate-300 bg-white px-3 py-2 font-bold text-slate-800 dark:border-white/20 dark:bg-slate-900 dark:text-white text-base sm:text-xs"
                             >
                                 {LAB_FABRICS.map((f) => (
                                     <option key={f.id} value={f.id}>{f.name}</option>
                                 ))}
                             </select>
-                            <span className="font-black text-amber-500">VS</span>
+                            <span className="font-black text-amber-500 text-center">VS</span>
                             <select
                                 value={compareBId}
                                 onChange={(e) => {
                                     setCompareBId(e.target.value);
                                     onStudyFabric(e.target.value);
                                 }}
-                                className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 font-bold text-slate-800 dark:border-white/20 dark:bg-slate-900 dark:text-white"
+                                className="w-full sm:w-auto rounded-lg border border-slate-300 bg-white px-3 py-2 font-bold text-slate-800 dark:border-white/20 dark:bg-slate-900 dark:text-white text-base sm:text-xs"
                             >
                                 {LAB_FABRICS.map((f) => (
                                     <option key={f.id} value={f.id}>{f.name}</option>
@@ -169,7 +169,10 @@ export default function FabricLab({ studiedFabrics, onStudyFabric }: FabricLabPr
                         </div>
                     </div>
 
-                    <div className="overflow-x-auto">
+                    <p className="text-[11px] font-medium text-slate-500 dark:text-slate-400 sm:hidden">
+                        Swipe table sideways to compare all properties →
+                    </p>
+                    <div className="overflow-x-auto -mx-4 px-4 sm:mx-0 sm:px-0">
                         <table className="w-full text-left text-xs sm:text-sm border-collapse min-w-[540px]">
                             <thead>
                                 <tr className="border-b border-slate-200 dark:border-white/10">
@@ -204,8 +207,8 @@ export default function FabricLab({ studiedFabrics, onStudyFabric }: FabricLabPr
                 </div>
             ) : (
                 /* Detailed Single Fabric Workshop Panel */
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 rounded-2xl border border-slate-200 bg-white overflow-hidden dark:border-white/10 dark:bg-[#0D1323]">
-                    <div className="lg:col-span-5 relative min-h-[260px] lg:min-h-[380px] bg-slate-900">
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 rounded-2xl border border-slate-200 bg-white overflow-hidden dark:border-white/10 dark:bg-[#0D1323]">
+                    <div className="lg:col-span-5 relative min-h-[220px] sm:min-h-[300px] lg:min-h-[380px] bg-slate-900">
                         <Image
                             src={activeFabric.image}
                             alt={activeFabric.alt}
@@ -224,7 +227,7 @@ export default function FabricLab({ studiedFabrics, onStudyFabric }: FabricLabPr
                         </div>
                     </div>
 
-                    <div className="lg:col-span-7 p-6 space-y-5">
+                    <div className="lg:col-span-7 p-4 sm:p-6 space-y-4 sm:space-y-5">
                         <div className="space-y-2">
                             <p className="text-xs font-black uppercase tracking-wider text-amber-600 dark:text-amber-400">
                                 Characteristics & Texture

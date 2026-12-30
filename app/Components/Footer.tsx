@@ -9,7 +9,7 @@ export default function Footer() {
     return (
         <footer className="bg-slate-100 text-slate-900 border-t border-slate-200 dark:bg-[#071B35] dark:text-white dark:border-blue-950/50 transition-colors duration-300">
             {/* MAIN FOOTER CONTENT */}
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-16 lg:py-20">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-12 sm:py-16 lg:py-20">
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 lg:gap-12">
 
                     {/* BRAND COLUMN */}
@@ -172,9 +172,9 @@ export default function Footer() {
 
             {/* BOTTOM BAR */}
             <div className="border-t border-slate-200 bg-slate-200/70 dark:border-white/10 dark:bg-[#051329] transition-colors duration-300">
-                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-5 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-600 dark:text-slate-400">
+                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 pt-5 pb-20 sm:pb-5 flex flex-col sm:flex-row items-center justify-between gap-3 sm:gap-4 text-xs text-slate-600 dark:text-slate-400 text-center sm:text-left">
                     <p>© 2026 Magray Textiles. All rights reserved.</p>
-                    <div className="flex items-center gap-6">
+                    <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 sm:gap-6">
                         <Link href="/about" className="hover:text-slate-900 dark:hover:text-white transition-colors">
                             Privacy Policy
                         </Link>

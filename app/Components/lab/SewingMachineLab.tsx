@@ -504,18 +504,18 @@ export function SewingMachineDiagram({
                             <circle
                                 cx={part.x}
                                 cy={part.y}
-                                r={quizMode ? 13 : 11}
+                                r={quizMode ? 17 : 14}
                                 fill={pinFill}
                                 stroke={pinStroke}
-                                strokeWidth="2.2"
+                                strokeWidth="2.4"
                                 className="transition-transform duration-150 group-hover:scale-110"
                                 style={{ transformOrigin: `${part.x}px ${part.y}px` }}
                             />
                             <text
                                 x={part.x}
-                                y={part.y + 3.5}
+                                y={part.y + 4}
                                 textAnchor="middle"
-                                className="fill-white text-[10px] font-black pointer-events-none"
+                                className="fill-white text-[12px] font-black pointer-events-none"
                             >
                                 {idx + 1}
                             </text>
@@ -550,7 +550,7 @@ export default function SewingMachineLab({ inspectedParts, onInspectPart }: Sewi
     return (
         <div className="space-y-6">
             {/* Header Strip */}
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-5 dark:border-white/10 dark:bg-[#0D1323]">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 dark:border-white/10 dark:bg-[#0D1323]">
                 <div>
                     <p className="text-[11px] font-black uppercase tracking-[0.2em] text-amber-600 dark:text-amber-400">
                         Interactive Module 01 • Sewing Machine Anatomy
@@ -614,8 +614,12 @@ export default function SewingMachineLab({ inspectedParts, onInspectPart }: Sewi
                         onSelectPart={handleSelect}
                     />
 
+                    <p className="text-[11px] font-medium text-slate-500 dark:text-slate-400 sm:hidden text-center">
+                        Tap any numbered pin above or choose a component below
+                    </p>
+
                     {/* Parts Quick Selector Grid */}
-                    <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
+                    <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2">
                         {MACHINE_PARTS.map((part, idx) => {
                             const isActive = part.id === activePart.id;
                             const isDone = inspectedParts.includes(part.id);
@@ -651,7 +655,7 @@ export default function SewingMachineLab({ inspectedParts, onInspectPart }: Sewi
                 </div>
 
                 {/* Inspection Detail Panel */}
-                <div className="lg:col-span-5 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm dark:border-white/10 dark:bg-[#0D1323] space-y-5">
+                <div className="lg:col-span-5 rounded-2xl border border-slate-200 bg-white p-4 sm:p-6 shadow-sm dark:border-white/10 dark:bg-[#0D1323] space-y-4 sm:space-y-5">
                     <div className="flex items-start justify-between gap-3">
                         <div>
                             <span className="inline-flex items-center gap-1 rounded-full border border-amber-500/30 bg-amber-500/10 px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wider text-amber-700 dark:text-amber-300">

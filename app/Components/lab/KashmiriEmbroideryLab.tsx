@@ -42,7 +42,7 @@ export default function KashmiriEmbroideryLab({
     return (
         <div className="space-y-6">
             {/* Header */}
-            <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-white/10 dark:bg-[#0D1323] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 dark:border-white/10 dark:bg-[#0D1323] flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
                 <div>
                     <p className="text-[11px] font-black uppercase tracking-[0.2em] text-amber-600 dark:text-amber-400">
                         Interactive Module 04 • Cultural Heritage Studio
@@ -61,7 +61,7 @@ export default function KashmiriEmbroideryLab({
             </div>
 
             {/* Technique Selector Cards */}
-            <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5 sm:gap-3">
                 {KASHMIRI_EMBROIDERIES.map((mod) => {
                     const isActive = mod.id === active.id;
                     const done = completedEmbroideries.includes(mod.id);
@@ -106,7 +106,7 @@ export default function KashmiriEmbroideryLab({
             {/* Active Module Detail */}
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
                 {/* Authentic Photographic Reference */}
-                <div className="lg:col-span-5 relative min-h-[280px] rounded-2xl overflow-hidden border border-slate-200 dark:border-white/10 bg-slate-900 shadow-sm">
+                <div className="lg:col-span-5 relative min-h-[250px] sm:min-h-[300px] rounded-2xl overflow-hidden border border-slate-200 dark:border-white/10 bg-slate-900 shadow-sm">
                     <Image
                         src={active.image}
                         alt={active.alt}
@@ -128,7 +128,7 @@ export default function KashmiriEmbroideryLab({
                 {/* Specs + Interactive Step-by-Step Artisan Demonstration */}
                 <div className="lg:col-span-7 flex flex-col gap-4">
                     {/* Craft Specs */}
-                    <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-white/10 dark:bg-[#0D1323] space-y-4">
+                    <div className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 dark:border-white/10 dark:bg-[#0D1323] space-y-4">
                         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
                             <div className="rounded-xl border border-slate-200 bg-slate-50 p-3 dark:border-white/10 dark:bg-white/5">
                                 <p className="font-black uppercase tracking-wider text-slate-500 dark:text-slate-400 flex items-center gap-1">
@@ -168,7 +168,7 @@ export default function KashmiriEmbroideryLab({
                     </div>
 
                     {/* Step-by-Step Demonstration Stepper */}
-                    <div className="flex-1 rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 dark:border-white/10 dark:bg-[#0D1323] flex flex-col justify-between space-y-5">
+                    <div className="flex-1 rounded-2xl border border-slate-200 bg-white p-4 sm:p-6 dark:border-white/10 dark:bg-[#0D1323] flex flex-col justify-between space-y-4 sm:space-y-5">
                         <div className="space-y-4">
                             <div className="flex items-center justify-between gap-3">
                                 <p className="text-xs font-black uppercase tracking-[0.18em] text-amber-600 dark:text-amber-400">
@@ -206,13 +206,13 @@ export default function KashmiriEmbroideryLab({
                             </div>
                         </div>
 
-                        <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-200 dark:border-white/10">
-                            <div className="flex items-center gap-2">
+                        <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center justify-between gap-2.5 pt-2 border-t border-slate-200 dark:border-white/10">
+                            <div className="flex items-center gap-2 w-full sm:w-auto">
                                 <button
                                     type="button"
                                     onClick={() => setStepIdx((i) => Math.max(0, i - 1))}
                                     disabled={stepIdx === 0}
-                                    className="inline-flex items-center gap-1 rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-xs font-bold text-slate-700 disabled:opacity-40 dark:border-white/15 dark:bg-white/5 dark:text-white"
+                                    className="flex-1 sm:flex-none inline-flex items-center justify-center gap-1 rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-xs font-bold text-slate-700 disabled:opacity-40 dark:border-white/15 dark:bg-white/5 dark:text-white touch-manipulation"
                                 >
                                     <ChevronLeft size={14} /> Prev
                                 </button>
@@ -226,7 +226,7 @@ export default function KashmiriEmbroideryLab({
                                         }
                                     }}
                                     disabled={stepIdx === active.steps.length - 1}
-                                    className="inline-flex items-center gap-1 rounded-xl bg-slate-900 px-3.5 py-2 text-xs font-bold text-white disabled:opacity-40 dark:bg-white dark:text-slate-950"
+                                    className="flex-1 sm:flex-none inline-flex items-center justify-center gap-1 rounded-xl bg-slate-900 px-3.5 py-2.5 text-xs font-bold text-white disabled:opacity-40 dark:bg-white dark:text-slate-950 touch-manipulation"
                                 >
                                     Next Step <ChevronRight size={14} />
                                 </button>
@@ -235,7 +235,7 @@ export default function KashmiriEmbroideryLab({
                             <button
                                 type="button"
                                 onClick={() => onCompleteEmbroidery(active.id)}
-                                className={`inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-black uppercase tracking-wider transition-colors ${
+                                className={`w-full sm:w-auto inline-flex items-center justify-center gap-1.5 rounded-xl px-4 py-2.5 text-xs font-black uppercase tracking-wider transition-colors touch-manipulation ${
                                     isCompleted
                                         ? 'bg-emerald-500/15 text-emerald-700 border border-emerald-500/40 dark:text-emerald-300'
                                         : 'bg-amber-500 hover:bg-amber-400 text-slate-950'

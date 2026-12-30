@@ -47,7 +47,7 @@ export default function CoursesModule({
     return (
         <div className="space-y-6">
             {/* Header */}
-            <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-white/10 dark:bg-[#0D1323] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 dark:border-white/10 dark:bg-[#0D1323] flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
                 <div>
                     <p className="text-[11px] font-black uppercase tracking-[0.2em] text-amber-600 dark:text-amber-400">
                         Interactive Module 05 • Structured Curriculum
@@ -70,9 +70,34 @@ export default function CoursesModule({
                 </div>
             </div>
 
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-                {/* Course List Sidebar */}
-                <div className="lg:col-span-4 space-y-2">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-start">
+                {/* Mobile Horizontal Course Selector Bar */}
+                <div className="flex lg:hidden items-center gap-2 overflow-x-auto no-scrollbar -mx-3.5 px-3.5 pb-1">
+                    {PRACTICAL_COURSES.map((c) => {
+                        const active = c.id === course.id;
+                        const done = completedCourses.includes(c.id);
+                        return (
+                            <button
+                                key={c.id}
+                                type="button"
+                                onClick={() => setActiveCourseId(c.id)}
+                                className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-bold whitespace-nowrap shrink-0 transition-all touch-manipulation ${
+                                    active
+                                        ? 'border-amber-500 bg-amber-500 text-slate-950 shadow-sm'
+                                        : done
+                                        ? 'border-emerald-500/40 bg-emerald-500/10 text-emerald-800 dark:text-emerald-300'
+                                        : 'border-slate-200 bg-white text-slate-700 dark:border-white/10 dark:bg-[#0D1323] dark:text-slate-200'
+                                }`}
+                            >
+                                <span>{done ? '✓' : `${c.number}.`}</span>
+                                <span>{c.title.split(' ').slice(0, 2).join(' ')}</span>
+                            </button>
+                        );
+                    })}
+                </div>
+
+                {/* Desktop Course List Sidebar */}
+                <div className="hidden lg:block lg:col-span-4 space-y-2">
                     {PRACTICAL_COURSES.map((c) => {
                         const active = c.id === course.id;
                         const done = completedCourses.includes(c.id);
@@ -124,8 +149,8 @@ export default function CoursesModule({
                 </div>
 
                 {/* Active Course Reader */}
-                <div className="lg:col-span-8 rounded-2xl border border-slate-200 bg-white p-6 dark:border-white/10 dark:bg-[#0D1323] space-y-6">
-                    <div className="flex flex-wrap items-start justify-between gap-4 border-b border-slate-200 dark:border-white/10 pb-5">
+                <div className="lg:col-span-8 rounded-2xl border border-slate-200 bg-white p-4 sm:p-6 dark:border-white/10 dark:bg-[#0D1323] space-y-5 sm:space-y-6">
+                    <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-start justify-between gap-3 sm:gap-4 border-b border-slate-200 dark:border-white/10 pb-4 sm:pb-5">
                         <div>
                             <div className="flex flex-wrap items-center gap-2 mb-2">
                                 <span className="rounded-full bg-amber-500/15 border border-amber-500/30 px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wider text-amber-800 dark:text-amber-300">
@@ -146,7 +171,7 @@ export default function CoursesModule({
                         <button
                             type="button"
                             onClick={() => onToggleCourse(course.id)}
-                            className={`inline-flex items-center gap-1.5 rounded-xl px-4 py-2.5 text-xs font-black uppercase tracking-wider transition-colors shrink-0 ${
+                            className={`w-full sm:w-auto inline-flex items-center justify-center gap-1.5 rounded-xl px-4 py-2.5 text-xs font-black uppercase tracking-wider transition-colors shrink-0 touch-manipulation ${
                                 isCompleted
                                     ? 'bg-emerald-500/15 text-emerald-700 border border-emerald-500/40 dark:text-emerald-300'
                                     : 'bg-amber-500 hover:bg-amber-400 text-slate-950'

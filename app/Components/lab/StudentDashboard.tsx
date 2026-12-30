@@ -154,7 +154,7 @@ export default function StudentDashboard({
     return (
         <div className="space-y-6">
             {/* Student Progress Overview Banner */}
-            <div className="rounded-3xl border border-slate-200 bg-white p-6 sm:p-8 dark:border-white/10 dark:bg-gradient-to-br dark:from-[#0D162B] dark:to-[#0A1020] shadow-sm">
+            <div className="rounded-3xl border border-slate-200 bg-white p-4 sm:p-8 dark:border-white/10 dark:bg-gradient-to-br dark:from-[#0D162B] dark:to-[#0A1020] shadow-sm">
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
                     <div className="lg:col-span-7 space-y-3">
                         <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-500/30 bg-amber-500/10 px-3 py-1 text-[10px] font-black uppercase tracking-[0.2em] text-amber-700 dark:text-amber-300">
@@ -184,7 +184,7 @@ export default function StudentDashboard({
                     </div>
 
                     {/* Stat Cards */}
-                    <div className="lg:col-span-5 grid grid-cols-2 gap-3">
+                    <div className="lg:col-span-5 grid grid-cols-2 gap-2.5 sm:gap-3">
                         {[
                             { label: 'Lessons Done', value: `${progress.completedCourses.length}/${PRACTICAL_COURSES.length}` },
                             { label: 'Exercises Done', value: `${exercisesDone}` },
@@ -193,12 +193,12 @@ export default function StudentDashboard({
                         ].map((s) => (
                             <div
                                 key={s.label}
-                                className="rounded-2xl border border-slate-200 bg-slate-50 p-4 dark:border-white/10 dark:bg-white/5"
+                                className="rounded-2xl border border-slate-200 bg-slate-50 p-3 sm:p-4 dark:border-white/10 dark:bg-white/5"
                             >
                                 <p className="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                                     {s.label}
                                 </p>
-                                <p className="text-2xl font-black text-slate-900 dark:text-white mt-1">
+                                <p className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white mt-1">
                                     {s.value}
                                 </p>
                             </div>
@@ -259,21 +259,24 @@ export default function StudentDashboard({
 
             {/* Quiz Scores Breakdown + Completed Exercises */}
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-                <div className="lg:col-span-7 rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 dark:border-white/10 dark:bg-[#0D1323] space-y-4">
-                    <div className="flex items-center justify-between">
+                <div className="lg:col-span-7 rounded-2xl border border-slate-200 bg-white p-4 sm:p-6 dark:border-white/10 dark:bg-[#0D1323] space-y-4">
+                    <div className="flex items-center justify-between gap-2">
                         <h3 className="text-base font-black text-slate-900 dark:text-white">
                             Assessment Score Record
                         </h3>
                         <button
                             type="button"
                             onClick={() => onNavigateTab('assessments')}
-                            className="text-xs font-bold text-amber-600 dark:text-amber-400 hover:underline"
+                            className="text-xs font-bold text-amber-600 dark:text-amber-400 hover:underline shrink-0"
                         >
-                            Open Assessments →
+                            Open →
                         </button>
                     </div>
-                    <div className="overflow-x-auto">
-                        <table className="w-full text-left text-xs sm:text-sm min-w-[420px]">
+                    <p className="text-[11px] font-medium text-slate-500 dark:text-slate-400 sm:hidden">
+                        Swipe table sideways to see all columns →
+                    </p>
+                    <div className="overflow-x-auto -mx-4 px-4 sm:mx-0 sm:px-0">
+                        <table className="w-full text-left text-xs sm:text-sm min-w-[360px]">
                             <thead>
                                 <tr className="border-b border-slate-200 dark:border-white/10 text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
                                     <th className="py-2.5 pr-3">Assessment</th>
@@ -318,7 +321,7 @@ export default function StudentDashboard({
                 </div>
 
                 {/* Practical Exercises Checklist + Reset */}
-                <div className="lg:col-span-5 rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 dark:border-white/10 dark:bg-[#0D1323] flex flex-col justify-between space-y-5">
+                <div className="lg:col-span-5 rounded-2xl border border-slate-200 bg-white p-4 sm:p-6 dark:border-white/10 dark:bg-[#0D1323] flex flex-col justify-between space-y-5">
                     <div className="space-y-3">
                         <h3 className="text-base font-black text-slate-900 dark:text-white">
                             Practical Exercises Checklist
@@ -370,7 +373,7 @@ export default function StudentDashboard({
                         </ul>
                     </div>
 
-                    <div className="pt-3 border-t border-slate-200 dark:border-white/10 flex items-center justify-between gap-3">
+                    <div className="pt-3 border-t border-slate-200 dark:border-white/10 flex flex-wrap items-center justify-between gap-2.5">
                         <span className="text-[11px] text-slate-500 dark:text-slate-400">
                             Stored locally in your browser
                         </span>
