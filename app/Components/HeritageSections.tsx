@@ -178,7 +178,7 @@ export function QualityManufacturing() {
         {
             step: '03',
             title: 'Inspection & Custom Cutting',
-            image: '/images/lab/kashmiri-sozni.webp',
+            image: '/images/craft/kashmiri-sozni.webp',
             alt: 'Macro view of intricate Kashmiri floral Sozni embroidery stitching',
             description:
                 'Orders are checked for weave uniformity, texture consistency, and clean cut lengths — prepared carefully whether you order a single unstitched suit or multiple thaan rolls.',
@@ -197,13 +197,13 @@ export function QualityManufacturing() {
                             Textile Quality &amp; Craftsmanship
                         </h2>
                     </div>
-                    <Link
-                        href="/practical-lab"
+                    <a
+                        href="#bulk-enquiry"
                         className="inline-flex items-center gap-2 px-5 py-3 border border-[#D4AF72]/50 text-[#D4AF72] hover:bg-[#D4AF72] hover:text-[#110E0D] text-[11px] font-bold uppercase tracking-[0.18em] transition-colors self-start lg:self-auto"
                     >
                         <Sparkles size={14} />
-                        <span>Explore Practical Lab</span>
-                    </Link>
+                        <span>Request a Quote</span>
+                    </a>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">

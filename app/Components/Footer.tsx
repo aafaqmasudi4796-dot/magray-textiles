@@ -69,11 +69,6 @@ export default function Footer() {
                                 </Link>
                             </li>
                             <li>
-                                <Link href="/practical-lab" className="hover:text-[#FAF7F2] transition-colors">
-                                    Practical Lab
-                                </Link>
-                            </li>
-                            <li>
                                 <Link href="/about" className="hover:text-[#FAF7F2] transition-colors">
                                     About Us
                                 </Link>

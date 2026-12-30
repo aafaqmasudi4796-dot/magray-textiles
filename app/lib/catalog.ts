@@ -266,7 +266,7 @@ export const allFabrics: ProductFabric[] = [
                 caption: 'Traditional Amlikar border inspiration',
             },
             {
-                src: '/images/lab/kashmiri-tilla.webp',
+                src: '/images/craft/kashmiri-tilla.webp',
                 alt: 'Master artisan hand-embroidering gold tilla work',
                 caption: 'Gold tilla handcraft pairing',
             },

@@ -15,7 +15,7 @@ export default function Home() {
   return (
     <main className="min-h-screen bg-[#FAF7F2] text-[#1C1917] dark:bg-[#110E0D] dark:text-[#F5EFE6] flex flex-col justify-between transition-colors duration-300">
       <div>
-        <Navbar />
+        <Navbar overDarkHero />
         <Hero />
         <AboutSection />
         <FeaturedCollections />

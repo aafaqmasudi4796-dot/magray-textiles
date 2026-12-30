@@ -8,7 +8,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
         { url: absoluteUrl('/products'), changeFrequency: 'weekly', priority: 0.9 },
         { url: absoluteUrl('/about'), changeFrequency: 'monthly', priority: 0.7 },
         { url: absoluteUrl('/contact'), changeFrequency: 'monthly', priority: 0.8 },
-        { url: absoluteUrl('/practical-lab'), changeFrequency: 'monthly', priority: 0.8 },
     ];
 
     const productPages: MetadataRoute.Sitemap = allFabrics.map((fabric) => ({

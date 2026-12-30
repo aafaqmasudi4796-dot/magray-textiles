@@ -19,10 +19,10 @@ export default function AboutSection() {
                             <div className="relative aspect-[4/5] w-full overflow-hidden border border-[#D9CBB6] dark:border-[#D4AF72]/25 bg-[#1C1917]">
                                 <Image
                                     src="/images/hero/hero-needlework.webp"
-                                    alt="Master Kashmiri weaver in Srinagar crafting fine Pashmina cloth on a traditional wooden handloom in natural daylight"
+                                    alt="Traditional Kashmiri floral chain-stitch wool embroidery close-up"
                                     fill
                                     sizes="(max-width: 1024px) 100vw, 42vw"
-                                    className="object-cover object-top"
+                                    className="object-cover object-center"
                                 />
                                 <div className="absolute inset-0 bg-gradient-to-t from-[#110E0D]/75 via-transparent to-transparent" />
                                 <div className="absolute bottom-5 left-5 right-5 text-[#FAF7F2]">

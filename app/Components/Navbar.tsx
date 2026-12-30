@@ -28,7 +28,6 @@ interface NavItem {
 const navLinks: NavItem[] = [
     { name: 'Home', href: '/' },
     { name: 'Collection', href: '/products', dropdown: true },
-    { name: 'Practical Lab', href: '/practical-lab' },
     { name: 'About', href: '/about' },
     { name: 'Contact', href: '/contact' },
 ];
