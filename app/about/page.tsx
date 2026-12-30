@@ -14,21 +14,21 @@ export const metadata = {
 
 export default function AboutPage() {
     return (
-        <main className="min-h-screen bg-black flex flex-col justify-between">
+        <main className="min-h-screen bg-white text-slate-900 dark:bg-black dark:text-slate-100 flex flex-col justify-between transition-colors duration-300">
             <div className="relative">
-                <Navbar />
+                <Navbar overDarkHero />
 
                 {/* FULL-SCREEN HERO BANNER WITH OVERLAID TEXT */}
                 <section className="relative w-full min-h-[90vh] lg:min-h-screen flex items-center mt-0 pt-28 sm:pt-36 lg:pt-40 pb-16 sm:pb-24 px-4 sm:px-6 lg:px-12 overflow-hidden text-white">
                     {/* FULL-SCREEN BACKGROUND IMAGE */}
                     <div className="absolute inset-0 z-0">
                         <Image
-                            src="/images/about-hero.jpg"
-                            alt="Megray Textiles Embroidered Fabrics Background"
+                            src="/images/about-hero.webp"
+                            alt="Golden sunset over Dal Lake in Srinagar, Kashmir framed by the Zabarwan mountains and a traditional shikara boat"
                             fill
                             priority
                             sizes="100vw"
-                            className="object-cover object-center sm:object-[center_35%]"
+                            className="object-cover object-center"
                         />
                         {/* Soft subtle tint so text stays sharp while background image is 100% natural and clear */}
                         <div className="absolute inset-0 bg-gradient-to-r from-black/50 via-black/20 to-transparent pointer-events-none" />
@@ -91,36 +91,36 @@ export default function AboutPage() {
                 <AboutSection />
 
                 {/* VALUES SECTION */}
-                <section className="py-16 bg-slate-50 border-t border-slate-200/70 px-4 sm:px-6 lg:px-10">
+                <section className="py-16 bg-slate-50 dark:bg-[#07060D] border-t border-slate-200/70 dark:border-white/10 px-4 sm:px-6 lg:px-10 transition-colors duration-300">
                     <div className="max-w-6xl mx-auto">
                         <div className="text-center max-w-2xl mx-auto mb-12">
-                            <h3 className="text-2xl font-black text-[#071B35]">What Sets Us Apart</h3>
-                            <p className="text-xs sm:text-sm text-slate-600 mt-2">
+                            <h3 className="text-2xl font-black text-[#071B35] dark:text-white">What Sets Us Apart</h3>
+                            <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-2">
                                 Every garment from Megray Textiles is a testament to dedicated craftsmanship.
                             </p>
                         </div>
 
                         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-                            <div className="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm">
-                                <Award className="text-[#155EEF] mb-4" size={28} />
-                                <h4 className="text-base font-bold text-[#071B35] mb-2">Curated Fabric Selection</h4>
-                                <p className="text-xs text-slate-600 leading-relaxed">
+                            <div className="bg-white dark:bg-[#11101C] p-6 rounded-2xl border border-slate-200/80 dark:border-white/10 shadow-sm transition-colors duration-300">
+                                <Award className="text-[#155EEF] dark:text-[#38BDF8] mb-4" size={28} />
+                                <h4 className="text-base font-bold text-[#071B35] dark:text-white mb-2">Curated Fabric Selection</h4>
+                                <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
                                     Only materials that meet our stringent touch, feel, and durability standards are chosen.
                                 </p>
                             </div>
 
-                            <div className="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm">
-                                <ShieldCheck className="text-[#155EEF] mb-4" size={28} />
-                                <h4 className="text-base font-bold text-[#071B35] mb-2">Meticulous Tailoring</h4>
-                                <p className="text-xs text-slate-600 leading-relaxed">
+                            <div className="bg-white dark:bg-[#11101C] p-6 rounded-2xl border border-slate-200/80 dark:border-white/10 shadow-sm transition-colors duration-300">
+                                <ShieldCheck className="text-[#155EEF] dark:text-[#38BDF8] mb-4" size={28} />
+                                <h4 className="text-base font-bold text-[#071B35] dark:text-white mb-2">Meticulous Tailoring</h4>
+                                <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
                                     Thoughtfully designed cuts ensuring comfort without compromising on modern silhouette.
                                 </p>
                             </div>
 
-                            <div className="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm">
-                                <HeartHandshake className="text-[#155EEF] mb-4" size={28} />
-                                <h4 className="text-base font-bold text-[#071B35] mb-2">Customer First</h4>
-                                <p className="text-xs text-slate-600 leading-relaxed">
+                            <div className="bg-white dark:bg-[#11101C] p-6 rounded-2xl border border-slate-200/80 dark:border-white/10 shadow-sm transition-colors duration-300">
+                                <HeartHandshake className="text-[#155EEF] dark:text-[#38BDF8] mb-4" size={28} />
+                                <h4 className="text-base font-bold text-[#071B35] dark:text-white mb-2">Customer First</h4>
+                                <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
                                     We listen to our patrons and continuously innovate to enhance style and everyday ease.
                                 </p>
                             </div>
@@ -129,7 +129,7 @@ export default function AboutPage() {
                         <div className="mt-12 text-center">
                             <Link
                                 href="/contact"
-                                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-[#071B35] hover:bg-[#155EEF] text-white text-xs sm:text-sm font-bold transition-colors"
+                                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-[#071B35] hover:bg-[#155EEF] dark:bg-amber-500 dark:hover:bg-amber-400 text-white dark:text-slate-950 text-xs sm:text-sm font-bold transition-colors"
                             >
                                 <span>Speak to Our Specialists</span>
                                 <ArrowRight size={14} />

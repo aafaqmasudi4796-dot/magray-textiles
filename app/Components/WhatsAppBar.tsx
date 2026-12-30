@@ -14,7 +14,7 @@ export default function WhatsAppBar() {
         <aside aria-label="WhatsApp quick chat" className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 flex flex-col items-end select-none">
             {/* MINI POPUP / CHAT TOOLTIP */}
             {isOpen && (
-                <div className="mb-3 w-[calc(100vw-2rem)] max-w-xs sm:w-80 rounded-2xl bg-[#030C16] text-white border border-white/15 shadow-[0_20px_50px_rgba(0,0,0,0.8)] overflow-hidden animate-in fade-in slide-in-from-bottom-4 duration-300">
+                <div className="mb-3 w-[calc(100vw-2rem)] max-w-xs sm:w-80 rounded-2xl bg-white text-slate-900 border border-slate-200 dark:bg-[#030C16] dark:text-white dark:border-white/15 shadow-[0_20px_50px_rgba(15,23,42,0.2)] dark:shadow-[0_20px_50px_rgba(0,0,0,0.8)] overflow-hidden animate-in fade-in slide-in-from-bottom-4 duration-300">
                     {/* POPUP HEADER */}
                     <div className="bg-gradient-to-r from-[#075E54] to-[#128C7E] p-4 flex items-center justify-between">
                         <div className="flex items-center gap-3">
@@ -45,12 +45,12 @@ export default function WhatsAppBar() {
                     </div>
 
                     {/* POPUP BODY */}
-                    <div className="p-4 bg-[#0A1625] text-slate-200 text-xs space-y-3">
-                        <div className="bg-[#10233A] p-3 rounded-xl rounded-tl-none border border-white/10 max-w-[90%] shadow-sm">
+                    <div className="p-4 bg-slate-50 text-slate-700 dark:bg-[#0A1625] dark:text-slate-200 text-xs space-y-3">
+                        <div className="bg-white border border-slate-200 text-slate-800 dark:bg-[#10233A] dark:border-white/10 dark:text-slate-200 p-3 rounded-xl rounded-tl-none max-w-[90%] shadow-sm">
                             <p className="leading-relaxed">
                                 👋 Welcome to <strong>Megray Textiles</strong>!
                             </p>
-                            <p className="mt-1.5 text-slate-300">
+                            <p className="mt-1.5 text-slate-600 dark:text-slate-300">
                                 Need custom cuts, pricing, or catalog details? Message us directly on WhatsApp.
                             </p>
                             <span className="block text-[10px] text-slate-400 text-right mt-1">
@@ -68,7 +68,7 @@ export default function WhatsAppBar() {
                             <span>Start WhatsApp Chat</span>
                         </a>
 
-                        <div className="text-center text-[10px] text-slate-400 pt-1">
+                        <div className="text-center text-[10px] text-slate-500 dark:text-slate-400 pt-1">
                             Direct Line: +91 7889330874
                         </div>
                     </div>
@@ -80,7 +80,7 @@ export default function WhatsAppBar() {
                 {!isOpen && (
                     <div
                         onClick={() => setIsOpen(true)}
-                        className="hidden sm:flex items-center gap-2 px-3.5 py-2 rounded-full bg-[#030C16]/90 backdrop-blur-md border border-white/15 text-white text-xs font-semibold shadow-xl cursor-pointer hover:border-emerald-400 transition-colors"
+                        className="hidden sm:flex items-center gap-2 px-3.5 py-2 rounded-full bg-white/95 border border-slate-200 text-slate-900 dark:bg-[#030C16]/90 dark:border-white/15 dark:text-white backdrop-blur-md text-xs font-semibold shadow-xl cursor-pointer hover:border-emerald-400 transition-colors"
                     >
                         <span className="w-2 h-2 rounded-full bg-[#25D366] animate-pulse" />
                         <span>Chat on WhatsApp</span>

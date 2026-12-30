@@ -21,15 +21,15 @@ export default function ContactForm() {
     };
 
     return (
-        <div className="bg-white p-8 rounded-3xl border border-slate-200/90 shadow-md">
-            <h2 className="text-xl sm:text-2xl font-black text-[#071B35] mb-2">Send an Inquiry</h2>
-            <p className="text-xs text-slate-500 mb-6">
+        <div className="bg-white dark:bg-[#11101C] p-6 sm:p-8 rounded-3xl border border-slate-200/90 dark:border-white/10 shadow-md transition-colors duration-300">
+            <h2 className="text-xl sm:text-2xl font-black text-[#071B35] dark:text-white mb-2">Send an Inquiry</h2>
+            <p className="text-xs text-slate-500 dark:text-slate-400 mb-6">
                 Fill in your details below to connect directly with our sales team via WhatsApp or email.
             </p>
 
             {submitted && (
-                <div className="mb-6 p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs flex items-center gap-3">
-                    <CheckCircle2 size={18} className="text-emerald-600 shrink-0" />
+                <div className="mb-6 p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-800 dark:bg-emerald-500/15 dark:border-emerald-400/30 dark:text-emerald-200 text-xs flex items-center gap-3">
+                    <CheckCircle2 size={18} className="text-emerald-600 dark:text-emerald-400 shrink-0" />
                     <span>Inquiry window opened! Our master weavers will get in touch with you shortly.</span>
                 </div>
             )}
@@ -37,7 +37,7 @@ export default function ContactForm() {
             <form className="space-y-4" onSubmit={handleSubmit}>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                        <label className="block text-xs font-bold text-slate-700 mb-1">
+                        <label className="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1">
                             Your Name <span className="text-rose-500">*</span>
                         </label>
                         <input
@@ -46,11 +46,11 @@ export default function ContactForm() {
                             placeholder="Full name"
                             value={name}
                             onChange={(e) => setName(e.target.value)}
-                            className="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500/20 focus:border-amber-500"
+                            className="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-white text-slate-900 placeholder-slate-400 dark:border-white/15 dark:bg-[#191828] dark:text-white dark:placeholder-slate-500 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500/20 focus:border-amber-500 transition-colors"
                         />
                     </div>
                     <div>
-                        <label className="block text-xs font-bold text-slate-700 mb-1">
+                        <label className="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1">
                             Email Address <span className="text-rose-500">*</span>
                         </label>
                         <input
@@ -59,19 +59,19 @@ export default function ContactForm() {
                             placeholder="you@example.com"
                             value={email}
                             onChange={(e) => setEmail(e.target.value)}
-                            className="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500/20 focus:border-amber-500"
+                            className="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-white text-slate-900 placeholder-slate-400 dark:border-white/15 dark:bg-[#191828] dark:text-white dark:placeholder-slate-500 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500/20 focus:border-amber-500 transition-colors"
                         />
                     </div>
                 </div>
 
                 <div>
-                    <label className="block text-xs font-bold text-slate-700 mb-1">
+                    <label className="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1">
                         Select Fabric of Interest
                     </label>
                     <select
                         value={fabric}
                         onChange={(e) => setFabric(e.target.value)}
-                        className="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500/20 focus:border-amber-500 bg-white text-slate-800"
+                        className="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-white text-slate-800 dark:border-white/15 dark:bg-[#191828] dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-amber-500/20 focus:border-amber-500 transition-colors"
                     >
                         <option>Cotton (Suits / Thaan / All Over)</option>
                         <option>Linen (Suits / Thaan / All Over)</option>
@@ -91,7 +91,7 @@ export default function ContactForm() {
                 </div>
 
                 <div>
-                    <label className="block text-xs font-bold text-slate-700 mb-1">
+                    <label className="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1">
                         Message, Meters, or Specifications
                     </label>
                     <textarea
@@ -99,14 +99,14 @@ export default function ContactForm() {
                         placeholder="Specify color requirements, meterage, cuts, or wholesale details..."
                         value={message}
                         onChange={(e) => setMessage(e.target.value)}
-                        className="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500/20 focus:border-amber-500"
+                        className="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-white text-slate-900 placeholder-slate-400 dark:border-white/15 dark:bg-[#191828] dark:text-white dark:placeholder-slate-500 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500/20 focus:border-amber-500 transition-colors"
                     />
                 </div>
 
                 <div className="flex flex-col sm:flex-row items-center gap-3 pt-2">
                     <button
                         type="submit"
-                        className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-[#25D366] hover:bg-[#20BD5A] text-slate-950 font-bold text-xs uppercase tracking-wider shadow-md transition-all hover:scale-105"
+                        className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-[#25D366] hover:bg-[#20BD5A] text-slate-950 font-bold text-xs uppercase tracking-wider shadow-md transition-all hover:scale-105 cursor-pointer"
                     >
                         <MessageCircle size={16} className="fill-current" />
                         <span>Send via WhatsApp</span>
@@ -117,7 +117,7 @@ export default function ContactForm() {
                         onClick={() => {
                             window.location.href = `mailto:irshadsuhaib858@gmail.com?subject=Fabric Inquiry: ${encodeURIComponent(fabric)}&body=Name: ${encodeURIComponent(name)}%0AEmail: ${encodeURIComponent(email)}%0AMessage: ${encodeURIComponent(message)}`;
                         }}
-                        className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-slate-950 hover:bg-slate-800 text-white font-bold text-xs uppercase tracking-wider transition-colors"
+                        className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-slate-950 hover:bg-slate-800 dark:bg-white/10 dark:hover:bg-white/20 dark:border dark:border-white/20 text-white font-bold text-xs uppercase tracking-wider transition-colors cursor-pointer"
                     >
                         <Send size={15} />
                         <span>Send via Email</span>
